@@ -35,3 +35,40 @@ stages:
       hash: md5
       md5: 7c34a8e6d416a8b175818f312160376c
       size: 1157
+  eda:
+    cmd: python -m src.eda.run_eda
+    deps:
+    - path: data/initial/initial.csv
+      hash: md5
+      md5: 193c0e559e3174e92d5a109a9024f4f8
+      size: 67383087
+    - path: data/reference/district_okrug.csv
+      hash: md5
+      md5: b850e4d5401eb32ba567c45e6cde9f52
+      size: 4757
+    - path: src/data/reference.py
+      hash: md5
+      md5: 42957f53d9392e27feaae21062fb8880
+      size: 6800
+    - path: src/eda/run_eda.py
+      hash: md5
+      md5: 59c6eac2f8a5fc458ec814dba9ac0460
+      size: 18446
+    params:
+      params.yaml:
+        eda:
+          min_area: 10
+          max_area: 300
+          ppm_low_q: 0.005
+          ppm_high_q: 0.995
+          min_district_size: 100
+    outs:
+    - path: reports/eda_summary.json
+      hash: md5
+      md5: a1b40b6278f2646f85d2d2663465eae6
+      size: 7604
+    - path: reports/figures/eda
+      hash: md5
+      md5: 580a1542d22bbe9e9b5ca4f6249d2fa3.dir
+      size: 721125
+      nfiles: 5

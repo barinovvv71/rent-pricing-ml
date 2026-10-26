@@ -1,0 +1,314 @@
+{
+  "quality": {
+    "rows": 14433,
+    "columns": 43,
+    "duplicates_offer_id": 0,
+    "duplicates_flat": 127,
+    "area_gt_300": 15,
+    "area_max": 75000.0,
+    "price_gt_1m": 37,
+    "price_min": 20000,
+    "price_max": 3500000,
+    "ppm_lt_500": 7,
+    "ppm_gt_10000": 9,
+    "floor_gt_total": 0,
+    "build_year_lt_1800": 1,
+    "kitchen_plus_living_gt_area": 1,
+    "rooms_missing": 1943,
+    "rooms_missing_studio_share": 0.799,
+    "missing_share": {
+      "title": 0.99,
+      "rooms": 0.135,
+      "metro": 0.004,
+      "metro_time_min": 0.004,
+      "author": 0.148,
+      "author_type": 0.356,
+      "residential_complex": 0.549,
+      "repair": 0.076,
+      "repair_type": 0.076,
+      "ceiling_height_m": 0.997,
+      "build_year": 0.224,
+      "house_material": 0.409,
+      "heating_type": 1.0,
+      "parking_type": 0.997,
+      "kitchen_area_sqm": 0.262,
+      "living_area_sqm": 0.319,
+      "deposit_rub": 0.076,
+      "prepay_months": 0.085,
+      "utilities_included": 0.077,
+      "loggias_count": 0.747,
+      "balconies_count": 0.737,
+      "combined_wcs_count": 0.363,
+      "separate_wcs_count": 0.711,
+      "pets_allowed": 0.789,
+      "children_allowed": 0.493,
+      "passenger_lifts_count": 0.997,
+      "image_urls": 0.001,
+      "image_paths": 0.096,
+      "meters_included": 0.079,
+      "short_term": 0.079,
+      "equipment_count": 0.09,
+      "has_conditioner": 0.09,
+      "has_dishwasher": 0.09,
+      "window_view": 0.68
+    },
+    "districts": 162,
+    "districts_ge_100": 52,
+    "okrug_counts": {
+      "ЗАО": 1883,
+      "ЦАО": 1750,
+      "НАО": 1637,
+      "САО": 1510,
+      "ЮВАО": 1451,
+      "ЮАО": 1326,
+      "СВАО": 1290,
+      "СЗАО": 1149,
+      "ВАО": 1110,
+      "ЮЗАО": 1087,
+      "ЗелАО": 144,
+      "ТАО": 96
+    },
+    "published_range": [
+      "23 июл, 17:11",
+      "8 июн, 17:30"
+    ]
+  },
+  "target": {
+    "price_median": 75000.0,
+    "area_median": 44.0,
+    "ppm_describe": {
+      "count": 14433.0,
+      "mean": 2006.6,
+      "std": 944.6,
+      "min": 1.6,
+      "0.5%": 816.9,
+      "5%": 1057.7,
+      "25%": 1379.3,
+      "50%": 1764.7,
+      "75%": 2400.0,
+      "95%": 3625.9,
+      "99.5%": 6244.5,
+      "max": 20149.7
+    },
+    "skew_price": 7.51,
+    "skew_ppm": 3.14,
+    "skew_log_ppm": 0.13,
+    "rooms_counts": {
+      "0.0": 1943,
+      "1.0": 4829,
+      "2.0": 5202,
+      "3.0": 2085,
+      "4.0": 254,
+      "5.0": 120
+    }
+  },
+  "cleaning": {
+    "rows_before": 14433,
+    "removed_area": 15,
+    "ppm_bounds": [
+      818,
+      6211
+    ],
+    "removed_ppm": 145,
+    "removed_duplicates": 127,
+    "rows_after": 14146
+  },
+  "leakage": {
+    "deposit_equals_price_share": 0.674,
+    "deposit_price_spearman": 0.833,
+    "price_formatted_equals_price_share": 1.0,
+    "description_contains_price_share": 0.072,
+    "utilities_included_values": [
+      "True"
+    ]
+  },
+  "hypotheses": {
+    "H1_center": {
+      "median_a": 2587,
+      "median_b": 1667,
+      "n_a": 1661,
+      "n_b": 12485,
+      "p_value": 0.0
+    },
+    "H2_metro": {
+      "rho": -0.082,
+      "p_value": 1.2804283886942582e-22,
+      "within_okrug": {
+        "ВАО": {
+          "rho": 0.033,
+          "p_value": 0.27428351835314974,
+          "n": 1095
+        },
+        "ЗАО": {
+          "rho": -0.026,
+          "p_value": 0.26420944559236703,
+          "n": 1856
+        },
+        "НАО": {
+          "rho": -0.038,
+          "p_value": 0.12732001004942828,
+          "n": 1605
+        },
+        "САО": {
+          "rho": -0.183,
+          "p_value": 1.3690174283161338e-12,
+          "n": 1493
+        },
+        "СВАО": {
+          "rho": 0.017,
+          "p_value": 0.535174091715337,
+          "n": 1272
+        },
+        "СЗАО": {
+          "rho": 0.195,
+          "p_value": 3.8748560969072045e-11,
+          "n": 1130
+        },
+        "ЦАО": {
+          "rho": -0.182,
+          "p_value": 8.829555955219542e-14,
+          "n": 1661
+        },
+        "ЮАО": {
+          "rho": 0.146,
+          "p_value": 1.1970688752710645e-07,
+          "n": 1310
+        },
+        "ЮВАО": {
+          "rho": -0.062,
+          "p_value": 0.019731432708273804,
+          "n": 1426
+        },
+        "ЮЗАО": {
+          "rho": 0.009,
+          "p_value": 0.7654236842343953,
+          "n": 1076
+        }
+      }
+    },
+    "H3_repair": {
+      "medians": {
+        "cosmetic": 1403,
+        "euro": 1711,
+        "design": 2451
+      },
+      "n": {
+        "cosmetic": 3734,
+        "euro": 4904,
+        "design": 4324
+      },
+      "kruskal_H": 3826.7,
+      "p_value": 0.0,
+      "design_vs_euro": {
+        "median_a": 2451,
+        "median_b": 1711,
+        "n_a": 4324,
+        "n_b": 4904,
+        "p_value": 0.0
+      }
+    },
+    "H4_small_flats": {
+      "median_a": 1923,
+      "median_b": 1647,
+      "n_a": 6075,
+      "n_b": 8071,
+      "p_value": 6.874689892475789e-83,
+      "rho_area": -0.185,
+      "within_okrug_rho": {
+        "ВАО": -0.506,
+        "ЗАО": -0.225,
+        "НАО": -0.569,
+        "САО": -0.273,
+        "СВАО": -0.475,
+        "СЗАО": -0.16,
+        "ЦАО": 0.079,
+        "ЮАО": -0.325,
+        "ЮВАО": -0.588,
+        "ЮЗАО": -0.282
+      }
+    },
+    "H5_new_buildings": {
+      "median_a": 2044,
+      "median_b": 1538,
+      "n_a": 4696,
+      "n_b": 6315,
+      "p_value": 7.177226961489711e-250,
+      "outside_center": {
+        "median_a": 1977,
+        "median_b": 1458,
+        "n_a": 4362,
+        "n_b": 5315,
+        "p_value": 0.0
+      }
+    },
+    "H6_first_floor": {
+      "median_a": 1667,
+      "median_b": 1769,
+      "n_a": 677,
+      "n_b": 13469,
+      "p_value": 0.0016279972817166907
+    },
+    "H7_short_term": {
+      "median_a": 2093,
+      "median_b": 1754,
+      "n_a": 922,
+      "n_b": 12097,
+      "p_value": 3.154917562717361e-21
+    },
+    "H8_meters_included": {
+      "median_a": 1875,
+      "median_b": 1754,
+      "n_a": 1880,
+      "n_b": 11139,
+      "p_value": 1.7216480488643033e-10
+    }
+  },
+  "okrug_median_ppm": {
+    "ВАО": 1514.0,
+    "ЗАО": 1936.0,
+    "ЗелАО": 1140.0,
+    "НАО": 1447.0,
+    "САО": 1896.0,
+    "СВАО": 1736.0,
+    "СЗАО": 1940.0,
+    "ТАО": 1000.0,
+    "ЦАО": 2587.0,
+    "ЮАО": 1667.0,
+    "ЮВАО": 1667.0,
+    "ЮЗАО": 1560.0
+  },
+  "okrug_n": {
+    "ЗАО": 1856,
+    "ЦАО": 1661,
+    "НАО": 1605,
+    "САО": 1493,
+    "ЮВАО": 1426,
+    "ЮАО": 1310,
+    "СВАО": 1272,
+    "СЗАО": 1130,
+    "ВАО": 1095,
+    "ЮЗАО": 1076,
+    "ЗелАО": 142,
+    "ТАО": 80
+  },
+  "corr_top": {
+    "ставка, руб./м² ~ цена, руб./мес": 0.53,
+    "цена, руб./мес ~ общая площадь": 0.67,
+    "цена, руб./мес ~ жилая площадь": 0.58,
+    "цена, руб./мес ~ комнат": 0.59,
+    "цена, руб./мес ~ залог": 0.85,
+    "общая площадь ~ жилая площадь": 0.86,
+    "общая площадь ~ площадь кухни": 0.52,
+    "общая площадь ~ комнат": 0.82,
+    "общая площадь ~ санузлов": 0.5,
+    "общая площадь ~ залог": 0.59,
+    "жилая площадь ~ комнат": 0.82,
+    "жилая площадь ~ залог": 0.5,
+    "комнат ~ залог": 0.5,
+    "этаж ~ этажность": 0.61,
+    "этажность ~ год постройки": 0.7
+  },
+  "short_term_share": 0.071,
+  "meters_included_share": 0.144,
+  "equipment_count_median": 6.0
+}
