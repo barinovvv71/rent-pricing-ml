@@ -1,0 +1,5 @@
+outs:
+- md5: 6275534d859c59cb15578c719710ff58
+  size: 112434769
+  hash: md5
+  path: moscow_rent_all.csv

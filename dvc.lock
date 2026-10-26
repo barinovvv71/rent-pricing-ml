@@ -1,0 +1,37 @@
+schema: '2.0'
+stages:
+  split:
+    cmd: python -m src.data.split_batches
+    deps:
+    - path: data/raw/moscow_rent_all.csv
+      hash: md5
+      md5: 6275534d859c59cb15578c719710ff58
+      size: 112434769
+    - path: src/data/split_batches.py
+      hash: md5
+      md5: dbdd7b0b153fcd7c9e64ef358117e4ab
+      size: 4226
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/moscow_rent_all.csv
+          sep: ;
+        split:
+          scrape_date: '2026-06-10'
+          initial_share: 0.6
+          n_batches: 4
+          seed: 42
+    outs:
+    - path: data/incoming
+      hash: md5
+      md5: e7c75c9713b937bddd0b8d1d14b5b094.dir
+      size: 45053834
+      nfiles: 4
+    - path: data/initial/initial.csv
+      hash: md5
+      md5: 193c0e559e3174e92d5a109a9024f4f8
+      size: 67383087
+    - path: data/manifest.csv
+      hash: md5
+      md5: 7c34a8e6d416a8b175818f312160376c
+      size: 1157

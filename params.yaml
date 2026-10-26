@@ -1,0 +1,18 @@
+data:
+  raw_path: data/raw/moscow_rent_all.csv
+  sep: ";"
+
+split:
+  # дата выгрузки с ЦИАН: относительно нее раскрываются «сегодня» и «вчера» в поле added
+  scrape_date: "2026-06-10"
+  initial_share: 0.6
+  n_batches: 4
+  # используется, только если в данных нет даты публикации
+  seed: 42
+
+eda:
+  min_area: 10
+  max_area: 300
+  ppm_low_q: 0.005
+  ppm_high_q: 0.995
+  min_district_size: 100

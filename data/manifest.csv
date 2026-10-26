@@ -1,0 +1,6 @@
+file,rows,published_from,published_to,sha256,source,split_mode
+data/initial/initial.csv,14433,2025-07-23 17:11:00,2026-06-08 17:30:00,0e23e69a4884b0acc9496609c2205caf843e27fa7d86b2ab9f1054f7c98f9b7f,data/raw/moscow_rent_all.csv (Kaggle: beldmian/moscow-rent-cian-with-images),time
+data/incoming/batch_01.csv,2405,2026-06-08 17:31:00,2026-06-09 12:00:00,30f9fc868c93183a5009f7aaa525c96855e878b37d816874d8cbd2a254d9c32c,data/raw/moscow_rent_all.csv (Kaggle: beldmian/moscow-rent-cian-with-images),time
+data/incoming/batch_02.csv,2406,2026-06-09 12:00:00,2026-06-09 18:10:00,b7872e1a4172b8c428a186caf7935358ef2560f30937e22a2e7e6ae95f5d3d05,data/raw/moscow_rent_all.csv (Kaggle: beldmian/moscow-rent-cian-with-images),time
+data/incoming/batch_03.csv,2406,2026-06-09 18:10:00,2026-06-10 09:38:00,389ace5933d76c006586c97766619fd48c3186f7a508ce14b58b502cda29a8b6,data/raw/moscow_rent_all.csv (Kaggle: beldmian/moscow-rent-cian-with-images),time
+data/incoming/batch_04.csv,2405,2026-06-10 09:38:00,2026-06-10 13:26:00,b99c8ac8291c63464fbc9c233845aa7d4359cbf60ac9b59dfc04faba4fe67be9,data/raw/moscow_rent_all.csv (Kaggle: beldmian/moscow-rent-cian-with-images),time

@@ -1,0 +1,30 @@
+stages:
+  split:
+    cmd: python -m src.data.split_batches
+    deps:
+      - data/raw/moscow_rent_all.csv
+      - src/data/split_batches.py
+    params:
+      - data
+      - split
+    outs:
+      - data/initial/initial.csv
+      - data/incoming
+      - data/manifest.csv:
+          cache: false
+
+  eda:
+    cmd: python -m src.eda.run_eda
+    deps:
+      - data/initial/initial.csv
+      - data/reference/district_okrug.csv
+      - src/eda/run_eda.py
+      - src/data/reference.py
+    params:
+      - eda
+    outs:
+      - reports/figures/eda:
+          cache: false
+    metrics:
+      - reports/eda_summary.json:
+          cache: false
