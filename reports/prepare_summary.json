@@ -1,0 +1,96 @@
+{
+  "quality": {
+    "rows": 14433,
+    "Q-02_duplicate_offer_id": 0,
+    "Q-02_duplicate_flat": 127,
+    "Q-03_price_out_of_range": 1,
+    "Q-04_area_out_of_range": 15,
+    "Q-06_floor_invalid": 1,
+    "Q-07_build_year_invalid": 1,
+    "Q-07_kitchen_living_gt_area": 1,
+    "Q-08_district_unknown": 0,
+    "Q-05_ppm_out_of_bounds_train": 116
+  },
+  "clean_base": {
+    "rows_in": 14433,
+    "removed_duplicates": 127,
+    "removed_ranges": 17,
+    "q07_values_cleared": 2,
+    "studios_restored": 1523,
+    "rows_out": 14289
+  },
+  "train": {
+    "removed_ppm": 116,
+    "rows_out": 11315
+  },
+  "test": {
+    "removed_ppm": 30,
+    "rows_out": 2828
+  },
+  "train_rows": 11315,
+  "test_rows": 2828,
+  "train_houses": 6655,
+  "test_houses": 1668,
+  "common_houses": 0,
+  "ppm_bounds": [
+    816.9,
+    6159.1
+  ],
+  "districts_kept": 34,
+  "drop_columns": [
+    "balconies_count",
+    "ceiling_height_m",
+    "heating_type",
+    "loggias_count",
+    "parking_type",
+    "passenger_lifts_count",
+    "pets_allowed",
+    "separate_wcs_count",
+    "title"
+  ],
+  "categories": {
+    "repair_type": [
+      "дизайнерский",
+      "евроремонт",
+      "косметический",
+      "не указано"
+    ],
+    "house_material": [
+      "блочный",
+      "кирпичный",
+      "монолитный",
+      "не указано",
+      "панельный"
+    ]
+  },
+  "okrug_share_train": {
+    "ЗАО": 0.131,
+    "ЦАО": 0.117,
+    "НАО": 0.113,
+    "САО": 0.105,
+    "ЮВАО": 0.101,
+    "ЮАО": 0.092,
+    "СВАО": 0.09,
+    "СЗАО": 0.08,
+    "ВАО": 0.078,
+    "ЮЗАО": 0.076,
+    "ЗелАО": 0.01,
+    "ТАО": 0.006
+  },
+  "okrug_share_test": {
+    "ЗАО": 0.132,
+    "ЦАО": 0.116,
+    "НАО": 0.114,
+    "САО": 0.106,
+    "ЮВАО": 0.101,
+    "ЮАО": 0.093,
+    "СВАО": 0.09,
+    "СЗАО": 0.08,
+    "ВАО": 0.077,
+    "ЮЗАО": 0.076,
+    "ЗелАО": 0.01,
+    "ТАО": 0.005
+  },
+  "hash_train": "b4f005e834196d80c73173bfe2af90d1e546267ba045a609fa8c0f886aaab7c0",
+  "hash_test": "16dad5503b9342e9f13ee7cc7a5d1c17147d7f44217c9573f3e7a731c9718553"
+}

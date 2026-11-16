@@ -1,0 +1,82 @@
+{
+  "version": "v1",
+  "trained": "2026-11-16",
+  "task": "регрессия ставки аренды, руб./м² в месяц (обучение на логарифме ставки)",
+  "algorithm": "CatBoostRegressor: 1000 итераций, глубина 6, l2_leaf_reg = 3, скорость обучения — автоматически",
+  "family": "catboost",
+  "hyperparams": {
+    "iterations": 1000,
+    "depth": 6,
+    "l2_leaf_reg": 3
+  },
+  "seed": 42,
+  "data": {
+    "source": "data/initial/initial.csv",
+    "source_sha256": "0e23e69a4884b0acc9496609c2205caf843e27fa7d86b2ab9f1054f7c98f9b7f",
+    "published": "2025-07-23 17:11:00 .. 2026-06-08 17:30:00",
+    "train_rows": 11315,
+    "train_houses": 6655,
+    "train_table_hash": "0b8d23a374ab6c29",
+    "split": "80% обучающая / 20% тестовая, стратификация по округу, дом целиком в одной выборке",
+    "preprocess_params_sha256": "cf38b9d342b2de2cc1aa8092ef218518d4b71a77580d8c2822b76fae1234125a"
+  },
+  "features": {
+    "num": [
+      "area_sqm",
+      "rooms",
+      "floor",
+      "floors_total",
+      "metro_time_min",
+      "kitchen_area_sqm",
+      "living_area_sqm",
+      "combined_wcs_count",
+      "area_per_room",
+      "kitchen_share",
+      "floor_ratio",
+      "equipment_count"
+    ],
+    "bin": [
+      "children_allowed",
+      "is_studio",
+      "has_conditioner",
+      "has_dishwasher",
+      "meters_included",
+      "short_term",
+      "in_residential_complex"
+    ],
+    "cat": [
+      "district_group",
+      "repair_type",
+      "house_material",
+      "okrug",
+      "building_era",
+      "floor_position",
+      "metro_band"
+    ]
+  },
+  "cv": {
+    "scheme": "GroupKFold(5), группа — дом",
+    "mape": 14.08,
+    "mape_std": 0.391,
+    "mae": 291.8,
+    "hit10": 45.5,
+    "mape_folds": [
+      13.306,
+      14.238,
+      14.343,
+      14.331,
+      14.182
+    ]
+  },
+  "fit_time_s": 2.85,
+  "git_commit": "ff3b8f8",
+  "environment": {
+    "python": "3.14.7",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "pandas": "3.1.0"
+  },
+  "model_file": "models/model_v1.joblib",
+  "model_sha256": "7249eae30dc70bb5c2f7fa9e4cb614905c28f864ceb23138b19175adb4537b2a",
+  "reproduce": "dvc repro train  (или python -m src.models.train)"
+}

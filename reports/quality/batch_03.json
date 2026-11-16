@@ -1,0 +1,12 @@
+{
+  "rows": 2406,
+  "Q-02_duplicate_offer_id": 0,
+  "Q-02_duplicate_flat": 6,
+  "Q-03_price_out_of_range": 0,
+  "Q-04_area_out_of_range": 5,
+  "Q-06_floor_invalid": 0,
+  "Q-07_build_year_invalid": 0,
+  "Q-07_kitchen_living_gt_area": 3,
+  "Q-08_district_unknown": 0,
+  "Q-05_ppm_out_of_bounds": 26
+}

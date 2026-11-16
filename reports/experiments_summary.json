@@ -1,0 +1,1254 @@
+{
+  "train_rows": 11315,
+  "houses": 6655,
+  "cv": "GroupKFold(5), seed=42",
+  "linear": {
+    "path": {
+      "ridge": [
+        {
+          "alpha": 0.01,
+          "mape": 16.58580156106731,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 0.03,
+          "mape": 16.585737254416426,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 0.1,
+          "mape": 16.585513124087317,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 0.3,
+          "mape": 16.58489360387373,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 1,
+          "mape": 16.58277410297216,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 3,
+          "mape": 16.57764025051077,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 10,
+          "mape": 16.5703390244023,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 30,
+          "mape": 16.604815300469426,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 100,
+          "mape": 16.866734873352176,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 300,
+          "mape": 17.530542288107434,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 1000,
+          "mape": 18.811641729563206,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 3000,
+          "mape": 20.980643966815126,
+          "nonzero": 103.0,
+          "total": 103
+        },
+        {
+          "alpha": 10000,
+          "mape": 24.450077374528128,
+          "nonzero": 103.0,
+          "total": 103
+        }
+      ],
+      "lasso": [
+        {
+          "alpha": 1e-05,
+          "mape": 16.58373161800971,
+          "nonzero": 90.2,
+          "total": 103
+        },
+        {
+          "alpha": 3e-05,
+          "mape": 16.57992609808936,
+          "nonzero": 90.0,
+          "total": 103
+        },
+        {
+          "alpha": 0.0001,
+          "mape": 16.573063365788943,
+          "nonzero": 88.0,
+          "total": 103
+        },
+        {
+          "alpha": 0.0003,
+          "mape": 16.598763318914685,
+          "nonzero": 80.4,
+          "total": 103
+        },
+        {
+          "alpha": 0.001,
+          "mape": 16.983928728454053,
+          "nonzero": 63.2,
+          "total": 103
+        },
+        {
+          "alpha": 0.003,
+          "mape": 18.158925464501724,
+          "nonzero": 34.8,
+          "total": 103
+        },
+        {
+          "alpha": 0.01,
+          "mape": 19.557412368348526,
+          "nonzero": 18.2,
+          "total": 103
+        },
+        {
+          "alpha": 0.03,
+          "mape": 24.267665727854624,
+          "nonzero": 12.0,
+          "total": 103
+        },
+        {
+          "alpha": 0.1,
+          "mape": 30.767039985384724,
+          "nonzero": 1.0,
+          "total": 103
+        },
+        {
+          "alpha": 0.3,
+          "mape": 31.076550996662757,
+          "nonzero": 0.0,
+          "total": 103
+        }
+      ]
+    },
+    "best_ridge_alpha": 10,
+    "best_lasso_alpha": 0.0001,
+    "ridge_coefficients": [
+      {
+        "feature": "okrug_ЦАО",
+        "coef": 0.3408045093209997,
+        "effect_pct": 40.60783387834712,
+        "std": null
+      },
+      {
+        "feature": "repair_type_прочее",
+        "coef": -0.2583528855604115,
+        "effect_pct": -22.76773574952292,
+        "std": null
+      },
+      {
+        "feature": "okrug_НАО",
+        "coef": -0.23508284963258896,
+        "effect_pct": -20.949464616250314,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Беговой",
+        "coef": 0.22898047750675493,
+        "effect_pct": 25.73174927979782,
+        "std": null
+      },
+      {
+        "feature": "repair_type_дизайнерский",
+        "coef": 0.22130473568293935,
+        "effect_pct": 24.77035924430271,
+        "std": null
+      },
+      {
+        "feature": "okrug_ТАО",
+        "coef": -0.1957059183469227,
+        "effect_pct": -17.774599105604405,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ТАО",
+        "coef": -0.1957059183469212,
+        "effect_pct": -17.77459910560428,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Даниловский",
+        "coef": 0.19004254131681747,
+        "effect_pct": 20.930104182174027,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Южное Бутово",
+        "coef": -0.17899439115931595,
+        "effect_pct": -16.38894110050282,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Хорошево-Мневники",
+        "coef": 0.17279430131479318,
+        "effect_pct": 18.862158203922608,
+        "std": null
+      },
+      {
+        "feature": "district_group_Десёновское",
+        "coef": -0.16931257820521928,
+        "effect_pct": -15.575503043914807,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Хамовники",
+        "coef": 0.16390237963992096,
+        "effect_pct": 17.80993030008848,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Митино",
+        "coef": -0.15550277987192201,
+        "effect_pct": -14.401530260220419,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Хорошевский",
+        "coef": 0.13092553224478803,
+        "effect_pct": 13.988289363103878,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Раменки",
+        "coef": 0.12962835957132793,
+        "effect_pct": 13.840522729187432,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы НАО",
+        "coef": -0.1283040319231279,
+        "effect_pct": -12.041408370960482,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Тверской",
+        "coef": 0.12328582997748727,
+        "effect_pct": 13.120770781640779,
+        "std": null
+      },
+      {
+        "feature": "in_residential_complex",
+        "coef": 0.11885349537635527,
+        "effect_pct": 12.620491197477834,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Чертаново Южное",
+        "coef": -0.11668030719548803,
+        "effect_pct": -11.013036738713389,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Западное Дегунино",
+        "coef": -0.10935264594366528,
+        "effect_pct": -10.358575509428892,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ЗелАО",
+        "coef": -0.10857940480935781,
+        "effect_pct": -10.289234267379467,
+        "std": null
+      },
+      {
+        "feature": "okrug_ЗелАО",
+        "coef": -0.10857940480935778,
+        "effect_pct": -10.289234267379467,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Лефортово",
+        "coef": 0.10541699479222871,
+        "effect_pct": 11.117386747708746,
+        "std": null
+      },
+      {
+        "feature": "okrug_САО",
+        "coef": 0.1048048693589937,
+        "effect_pct": 11.049389782664898,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Люблино",
+        "coef": -0.10144651883361633,
+        "effect_pct": -9.64705001383951,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Солнцево",
+        "coef": -0.09968755658861327,
+        "effect_pct": -9.48798273042839,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ЮВАО",
+        "coef": -0.09719134041159788,
+        "effect_pct": -9.261762939421258,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Таганский",
+        "coef": -0.09488437905368054,
+        "effect_pct": -9.052191689395272,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Филевский парк",
+        "coef": 0.09279589445690177,
+        "effect_pct": 9.72377601026395,
+        "std": null
+      },
+      {
+        "feature": "is_studio",
+        "coef": 0.09238608476220173,
+        "effect_pct": 9.678819355581503,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ЦАО",
+        "coef": 0.08762826285594569,
+        "effect_pct": 9.158226492312771,
+        "std": null
+      },
+      {
+        "feature": "okrug_ЗАО",
+        "coef": 0.08588543573531968,
+        "effect_pct": 8.968148259604746,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Обручевский",
+        "coef": 0.08277489082414155,
+        "effect_pct": 8.629724554490092,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы САО",
+        "coef": -0.08207527704515452,
+        "effect_pct": -7.879738932429592,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ЮЗАО",
+        "coef": 0.07940309765272557,
+        "effect_pct": 8.264064402658079,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Пресненский",
+        "coef": 0.0735128551795204,
+        "effect_pct": 7.628237238607305,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Южнопортовый",
+        "coef": 0.07313313330726948,
+        "effect_pct": 7.587376201261753,
+        "std": null
+      },
+      {
+        "feature": "repair_type_евроремонт",
+        "coef": 0.07049016768510868,
+        "effect_pct": 7.303401897048167,
+        "std": null
+      },
+      {
+        "feature": "has_conditioner",
+        "coef": 0.06835308820223947,
+        "effect_pct": 7.074330857104405,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ЗАО",
+        "coef": 0.06593855371610056,
+        "effect_pct": 6.81610806204429,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Головинский",
+        "coef": -0.06367321740623393,
+        "effect_pct": -6.168842667379648,
+        "std": null
+      },
+      {
+        "feature": "has_dishwasher",
+        "coef": 0.060541846730652445,
+        "effect_pct": 6.241205511122927,
+        "std": null
+      },
+      {
+        "feature": "short_term",
+        "coef": 0.05860189093936531,
+        "effect_pct": 6.035302055594038,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ЮАО",
+        "coef": -0.056627887346370684,
+        "effect_pct": -5.505436982166556,
+        "std": null
+      },
+      {
+        "feature": "district_group_Сосенское",
+        "coef": 0.05248299844283971,
+        "effect_pct": 5.388464424620265,
+        "std": null
+      },
+      {
+        "feature": "rooms",
+        "coef": -0.05014899223096292,
+        "effect_pct": -4.891229073590308,
+        "std": 0.9575509919657094
+      },
+      {
+        "feature": "district_group_прочие районы СЗАО",
+        "coef": -0.04932869714607001,
+        "effect_pct": -4.813179808931589,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Можайский",
+        "coef": -0.048682807344787346,
+        "effect_pct": -4.751679753562399,
+        "std": null
+      },
+      {
+        "feature": "area_per_room",
+        "coef": -0.046497910064509415,
+        "effect_pct": -4.543344444959175,
+        "std": 9.072591854243552
+      },
+      {
+        "feature": "district_group_р-н Останкинский",
+        "coef": 0.04628674591327754,
+        "effect_pct": 4.7374698316205555,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Гольяново",
+        "coef": -0.043959789596961125,
+        "effect_pct": -4.3007562248985165,
+        "std": null
+      },
+      {
+        "feature": "metro_band_не указано",
+        "coef": -0.041221704806633,
+        "effect_pct": -4.038364519634929,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Щукино",
+        "coef": 0.03981763456427181,
+        "effect_pct": 4.062098358819122,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Кунцево",
+        "coef": -0.03976557705082941,
+        "effect_pct": -3.8985303352087053,
+        "std": null
+      },
+      {
+        "feature": "building_era_1991–2009",
+        "coef": -0.03962970821132417,
+        "effect_pct": -3.885472252977451,
+        "std": null
+      },
+      {
+        "feature": "combined_wcs_count",
+        "coef": 0.03912896788184873,
+        "effect_pct": 3.9904589294517567,
+        "std": 0.2607820642901345
+      },
+      {
+        "feature": "building_era_с 2010",
+        "coef": 0.035586369731321316,
+        "effect_pct": 3.6227142923110467,
+        "std": null
+      },
+      {
+        "feature": "okrug_ВАО",
+        "coef": -0.03415913873968183,
+        "effect_pct": -3.358230209492441,
+        "std": null
+      },
+      {
+        "feature": "children_allowed",
+        "coef": -0.03311772926499863,
+        "effect_pct": -3.2575341309580175,
+        "std": null
+      },
+      {
+        "feature": "repair_type_не указано",
+        "coef": -0.03299275871809838,
+        "effect_pct": -3.2454434166140245,
+        "std": null
+      },
+      {
+        "feature": "floor_position_первый",
+        "coef": 0.032141827610593074,
+        "effect_pct": 3.2663955180863846,
+        "std": null
+      },
+      {
+        "feature": "house_material_панельный",
+        "coef": -0.030973330506328323,
+        "effect_pct": -3.0498571156534426,
+        "std": null
+      },
+      {
+        "feature": "district_group_Московский",
+        "coef": 0.030744237771773302,
+        "effect_pct": 3.122172258974909,
+        "std": null
+      },
+      {
+        "feature": "house_material_не указано",
+        "coef": 0.030694118716985772,
+        "effect_pct": 3.1170040026887946,
+        "std": null
+      },
+      {
+        "feature": "build_year_missing",
+        "coef": 0.03067506976131071,
+        "effect_pct": 3.1150397501587435,
+        "std": null
+      },
+      {
+        "feature": "meters_included",
+        "coef": 0.027619018251445034,
+        "effect_pct": 2.800395906021258,
+        "std": null
+      },
+      {
+        "feature": "metro_band_более 15",
+        "coef": 0.027298176995672493,
+        "effect_pct": 2.7674185884297264,
+        "std": null
+      },
+      {
+        "feature": "metro_band_11–15",
+        "coef": 0.024246808582628863,
+        "effect_pct": 2.454315273180163,
+        "std": null
+      },
+      {
+        "feature": "okrug_СЗАО",
+        "coef": 0.024155258266381444,
+        "effect_pct": 2.44493597756128,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы СВАО",
+        "coef": -0.02390676932250464,
+        "effect_pct": -2.362326622089128,
+        "std": null
+      },
+      {
+        "feature": "okrug_СВАО",
+        "coef": 0.02237997659281927,
+        "effect_pct": 2.2632286986948857,
+        "std": null
+      },
+      {
+        "feature": "floor_position_средний",
+        "coef": -0.022333587122854073,
+        "effect_pct": -2.2086038870845703,
+        "std": null
+      },
+      {
+        "feature": "district_group_Внуковское",
+        "coef": -0.020693475717961082,
+        "effect_pct": -2.0480835033461764,
+        "std": null
+      },
+      {
+        "feature": "area_sqm",
+        "coef": -0.020529834037664486,
+        "effect_pct": -2.0320531755632754,
+        "std": 28.396855516526784
+      },
+      {
+        "feature": "metro_time_min",
+        "coef": -0.020229667505523376,
+        "effect_pct": -2.002642062808968,
+        "std": 4.800172089784276
+      },
+      {
+        "feature": "metro_band_до 5",
+        "coef": -0.019303982989465094,
+        "effect_pct": -1.9118854264260965,
+        "std": null
+      },
+      {
+        "feature": "floors_total",
+        "coef": 0.018095230632019697,
+        "effect_pct": 1.825994131047648,
+        "std": 11.134004134381149
+      },
+      {
+        "feature": "district_group_р-н Очаково-Матвеевское",
+        "coef": -0.01803002968376762,
+        "effect_pct": -1.786846118406682,
+        "std": null
+      },
+      {
+        "feature": "kitchen_share",
+        "coef": 0.017469726915632044,
+        "effect_pct": 1.7623215091006506,
+        "std": 0.07858237376946713
+      },
+      {
+        "feature": "kitchen_area_sqm",
+        "coef": -0.016879688265072457,
+        "effect_pct": -1.6738024526963602,
+        "std": 4.856649881525285
+      },
+      {
+        "feature": "okrug_ЮЗАО",
+        "coef": -0.016816402681497755,
+        "effect_pct": -1.6675796249983277,
+        "std": null
+      },
+      {
+        "feature": "equipment_count",
+        "coef": -0.016747983707015367,
+        "effect_pct": -1.660851591477952,
+        "std": 1.381904200871042
+      },
+      {
+        "feature": "okrug_ЮАО",
+        "coef": 0.01673434677191139,
+        "effect_pct": 1.6875150274557438,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Покровское-Стрешнево",
+        "coef": 0.016374799402765174,
+        "effect_pct": 1.6509601209566238,
+        "std": null
+      },
+      {
+        "feature": "build_year",
+        "coef": -0.01628318961404398,
+        "effect_pct": -1.615133512266309,
+        "std": 24.971905343375287
+      },
+      {
+        "feature": "district_group_р-н Нижегородский",
+        "coef": 0.01566704930791897,
+        "effect_pct": 1.5790420972858987,
+        "std": null
+      },
+      {
+        "feature": "building_era_1958–1990",
+        "coef": -0.015204823350134303,
+        "effect_pct": -1.5089813662068963,
+        "std": null
+      },
+      {
+        "feature": "building_era_не указан",
+        "coef": 0.012871572192153374,
+        "effect_pct": 1.29547674455337,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Басманный",
+        "coef": -0.012640439274771422,
+        "effect_pct": -1.2560884477563983,
+        "std": null
+      },
+      {
+        "feature": "floor",
+        "coef": 0.01212906533482071,
+        "effect_pct": 1.220292074474516,
+        "std": 7.798509385073071
+      },
+      {
+        "feature": "floor_position_последний",
+        "coef": -0.0098082404864846,
+        "effect_pct": -0.9760296572279392,
+        "std": null
+      },
+      {
+        "feature": "district_group_прочие районы ВАО",
+        "coef": 0.009800650858005392,
+        "effect_pct": 0.9848834518392247,
+        "std": null
+      },
+      {
+        "feature": "metro_band_6–10",
+        "coef": 0.008980702217753458,
+        "effect_pct": 0.9021149715555232,
+        "std": null
+      },
+      {
+        "feature": "house_material_прочее",
+        "coef": -0.008839752128424149,
+        "effect_pct": -0.8800796390441068,
+        "std": null
+      },
+      {
+        "feature": "living_area_sqm",
+        "coef": -0.007667327585027897,
+        "effect_pct": -0.7638008609463176,
+        "std": 15.000765092734605
+      },
+      {
+        "feature": "house_material_монолитный",
+        "coef": 0.006769135319218305,
+        "effect_pct": 0.6792097698280264,
+        "std": null
+      },
+      {
+        "feature": "building_era_до 1958",
+        "coef": 0.006376589629690104,
+        "effect_pct": 0.6396963359292629,
+        "std": null
+      },
+      {
+        "feature": "floor_ratio",
+        "coef": -0.00549458914222184,
+        "effect_pct": -0.5479521496772777,
+        "std": 0.2738535004837674
+      },
+      {
+        "feature": "okrug_ЮВАО",
+        "coef": -0.004420681836216306,
+        "effect_pct": -0.4410925004845079,
+        "std": null
+      },
+      {
+        "feature": "district_group_р-н Тропарево-Никулино",
+        "coef": 0.00368859865578192,
+        "effect_pct": 0.36954099078871927,
+        "std": null
+      },
+      {
+        "feature": "house_material_кирпичный",
+        "coef": 0.002725898089175623,
+        "effect_pct": 0.27296167274806216,
+        "std": null
+      },
+      {
+        "feature": "repair_type_косметический",
+        "coef": -0.0004492590846563308,
+        "effect_pct": -0.044915818290469645,
+        "std": null
+      },
+      {
+        "feature": "house_material_блочный",
+        "coef": -0.00037606949159198287,
+        "effect_pct": -0.03759987863243275,
+        "std": null
+      }
+    ]
+  },
+  "knn": [
+    {
+      "k": 5,
+      "mape": 19.019
+    },
+    {
+      "k": 10,
+      "mape": 18.523
+    },
+    {
+      "k": 15,
+      "mape": 18.389
+    },
+    {
+      "k": 25,
+      "mape": 18.505
+    },
+    {
+      "k": 50,
+      "mape": 18.975
+    }
+  ],
+  "tree_depth": [
+    {
+      "depth": 1,
+      "mape": 26.610822667369803,
+      "train_mape": 26.60853267158804
+    },
+    {
+      "depth": 2,
+      "mape": 24.448040344535418,
+      "train_mape": 24.369652111625307
+    },
+    {
+      "depth": 3,
+      "mape": 22.559024931780208,
+      "train_mape": 22.42933933863044
+    },
+    {
+      "depth": 4,
+      "mape": 21.15765193088258,
+      "train_mape": 20.91996309542635
+    },
+    {
+      "depth": 5,
+      "mape": 19.756958966960262,
+      "train_mape": 19.201186344252356
+    },
+    {
+      "depth": 6,
+      "mape": 19.11093040326718,
+      "train_mape": 18.104319345094687
+    },
+    {
+      "depth": 7,
+      "mape": 18.889418544622345,
+      "train_mape": 17.096201485739197
+    },
+    {
+      "depth": 8,
+      "mape": 18.73062998778211,
+      "train_mape": 16.018113797312388
+    },
+    {
+      "depth": 9,
+      "mape": 18.516159409514096,
+      "train_mape": 14.927642661314078
+    },
+    {
+      "depth": 10,
+      "mape": 18.492584564283128,
+      "train_mape": 13.807936122146026
+    },
+    {
+      "depth": 11,
+      "mape": 18.777975293627396,
+      "train_mape": 12.618813018882184
+    },
+    {
+      "depth": 12,
+      "mape": 18.945829886185887,
+      "train_mape": 11.378092160704147
+    },
+    {
+      "depth": 13,
+      "mape": 19.195457973325468,
+      "train_mape": 10.119958537197979
+    },
+    {
+      "depth": 14,
+      "mape": 19.51329204747758,
+      "train_mape": 8.896602110681204
+    },
+    {
+      "depth": 15,
+      "mape": 19.735301284906097,
+      "train_mape": 7.763213844499058
+    },
+    {
+      "depth": 16,
+      "mape": 20.081995752759326,
+      "train_mape": 6.725422662860678
+    },
+    {
+      "depth": 17,
+      "mape": 20.392801478303877,
+      "train_mape": 5.762286579392404
+    },
+    {
+      "depth": 18,
+      "mape": 20.53536887314921,
+      "train_mape": 4.912830003100322
+    },
+    {
+      "depth": 19,
+      "mape": 20.700521735598265,
+      "train_mape": 4.15107869771982
+    },
+    {
+      "depth": 20,
+      "mape": 21.015359703729978,
+      "train_mape": 3.507757172482159
+    },
+    {
+      "depth": null,
+      "mape": 21.952675083392315,
+      "train_mape": 2.4415408262575954e-14
+    }
+  ],
+  "feature_usefulness": [
+    {
+      "model": "Ridge",
+      "base_mape": 17.985,
+      "ext_mape": 16.57,
+      "base_hit10": 36.08,
+      "ext_hit10": 39.49
+    },
+    {
+      "model": "Случайный лес",
+      "base_mape": 16.247,
+      "ext_mape": 15.343,
+      "base_hit10": 40.68,
+      "ext_hit10": 43.03
+    },
+    {
+      "model": "CatBoost",
+      "base_mape": 14.75,
+      "ext_mape": 14.08,
+      "base_hit10": 43.76,
+      "ext_hit10": 45.5
+    }
+  ],
+  "tuning": {
+    "catboost": {
+      "grid": {
+        "iterations": [
+          500,
+          1000
+        ],
+        "learning_rate": [
+          0.03,
+          0.1
+        ],
+        "depth": [
+          4,
+          6,
+          8
+        ],
+        "l2_leaf_reg": [
+          1,
+          3,
+          10
+        ]
+      },
+      "n_combinations": 36,
+      "best": {
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 1,
+        "learning_rate": 0.03
+      },
+      "best_mape": 13.904011173268284,
+      "default_mape": 14.08,
+      "time_s": 435.2,
+      "top5": [
+        {
+          "params": "{'regressor__model__depth': 8, 'regressor__model__iterations': 1000, 'regressor__model__l2_leaf_reg': 1, 'regressor__model__learning_rate': 0.03}",
+          "mean_test_mape": "-13.904011173268284",
+          "mean_fit_time": "4.990566205978394"
+        },
+        {
+          "params": "{'regressor__model__depth': 6, 'regressor__model__iterations': 1000, 'regressor__model__l2_leaf_reg': 3, 'regressor__model__learning_rate': 0.1}",
+          "mean_test_mape": "-13.960182469808444",
+          "mean_fit_time": "2.9465027332305906"
+        },
+        {
+          "params": "{'regressor__model__depth': 6, 'regressor__model__iterations': 1000, 'regressor__model__l2_leaf_reg': 10, 'regressor__model__learning_rate': 0.1}",
+          "mean_test_mape": "-13.961443319086365",
+          "mean_fit_time": "2.933348035812378"
+        },
+        {
+          "params": "{'regressor__model__depth': 8, 'regressor__model__iterations': 1000, 'regressor__model__l2_leaf_reg': 3, 'regressor__model__learning_rate': 0.03}",
+          "mean_test_mape": "-13.96361042341899",
+          "mean_fit_time": "4.9749205112457275"
+        },
+        {
+          "params": "{'regressor__model__depth': 6, 'regressor__model__iterations': 500, 'regressor__model__l2_leaf_reg': 3, 'regressor__model__learning_rate': 0.1}",
+          "mean_test_mape": "-13.995244918323872",
+          "mean_fit_time": "1.4558004856109619"
+        }
+      ]
+    },
+    "random_forest": {
+      "grid": {
+        "max_features": [
+          0.3,
+          0.5,
+          1.0
+        ],
+        "min_samples_leaf": [
+          1,
+          2,
+          5
+        ],
+        "max_depth": [
+          null,
+          25
+        ]
+      },
+      "n_combinations": 18,
+      "best": {
+        "max_depth": 25,
+        "max_features": 0.5,
+        "min_samples_leaf": 1
+      },
+      "best_mape": 15.23427975300591,
+      "default_mape": 15.343,
+      "time_s": 106.3,
+      "top5": [
+        {
+          "params": "{'regressor__model__max_depth': 25, 'regressor__model__max_features': 0.5, 'regressor__model__min_samples_leaf': 1}",
+          "mean_test_mape": "-15.23427975300591",
+          "mean_fit_time": "1.1422656059265137"
+        },
+        {
+          "params": "{'regressor__model__max_depth': None, 'regressor__model__max_features': 0.5, 'regressor__model__min_samples_leaf': 1}",
+          "mean_test_mape": "-15.243397775940519",
+          "mean_fit_time": "1.2001166820526123"
+        },
+        {
+          "params": "{'regressor__model__max_depth': None, 'regressor__model__max_features': 0.3, 'regressor__model__min_samples_leaf': 1}",
+          "mean_test_mape": "-15.256951873436657",
+          "mean_fit_time": "0.8465595245361328"
+        },
+        {
+          "params": "{'regressor__model__max_depth': 25, 'regressor__model__max_features': 0.3, 'regressor__model__min_samples_leaf': 1}",
+          "mean_test_mape": "-15.284130363409108",
+          "mean_fit_time": "0.8020796775817871"
+        },
+        {
+          "params": "{'regressor__model__max_depth': None, 'regressor__model__max_features': 0.5, 'regressor__model__min_samples_leaf': 2}",
+          "mean_test_mape": "-15.336428263634605",
+          "mean_fit_time": "0.9772483348846436"
+        }
+      ]
+    }
+  },
+  "main": [
+    {
+      "stage": "main",
+      "experiment": "Медиана по всей выборке",
+      "family": "baseline",
+      "feature_set": "extended",
+      "params": "{\"strategy\": \"median\"}",
+      "mape": 29.614,
+      "mape_std": 0.31,
+      "mae": 604.4,
+      "hit10": 18.44,
+      "train_mape": NaN,
+      "fit_time_s": 0.002,
+      "mape_folds": "[29.811, 29.261, 29.223, 29.8, 29.973]",
+      "date": "2026-11-16T03:57:42",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "Медиана района",
+      "family": "baseline",
+      "feature_set": "extended",
+      "params": "{\"keys\": \"district_group -> okrug\"}",
+      "mape": 24.297,
+      "mape_std": 0.495,
+      "mae": 491.9,
+      "hit10": 26.14,
+      "train_mape": NaN,
+      "fit_time_s": 0.003,
+      "mape_folds": "[24.268, 24.531, 23.573, 25.063, 24.051]",
+      "date": "2026-11-16T03:57:42",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "Ridge, L2 (α = 10)",
+      "family": "linear",
+      "feature_set": "extended",
+      "params": "{\"alpha\": 10}",
+      "mape": 16.57,
+      "mape_std": 0.296,
+      "mae": 340.0,
+      "hit10": 39.49,
+      "train_mape": NaN,
+      "fit_time_s": 0.034,
+      "mape_folds": "[16.041, 16.599, 16.691, 16.946, 16.574]",
+      "date": "2026-11-16T03:57:59",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "Lasso, L1 (α = 0.0001)",
+      "family": "linear",
+      "feature_set": "extended",
+      "params": "{\"alpha\": 0.0001}",
+      "mape": 16.573,
+      "mape_std": 0.298,
+      "mae": 340.1,
+      "hit10": 39.43,
+      "train_mape": NaN,
+      "fit_time_s": 0.048,
+      "mape_folds": "[16.039, 16.602, 16.733, 16.937, 16.555]",
+      "date": "2026-11-16T03:58:00",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "k ближайших соседей (k = 15)",
+      "family": "knn",
+      "feature_set": "extended",
+      "params": "{\"n_neighbors\": 15}",
+      "mape": 18.389,
+      "mape_std": 0.532,
+      "mae": 381.4,
+      "hit10": 36.27,
+      "train_mape": NaN,
+      "fit_time_s": 0.033,
+      "mape_folds": "[17.624, 18.686, 17.956, 19.112, 18.567]",
+      "date": "2026-11-16T03:58:05",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "Дерево решений (глубина 10)",
+      "family": "tree",
+      "feature_set": "extended",
+      "params": "{\"max_depth\": 10}",
+      "mape": 18.493,
+      "mape_std": 0.289,
+      "mae": 376.9,
+      "hit10": 37.29,
+      "train_mape": NaN,
+      "fit_time_s": 0.073,
+      "mape_folds": "[18.023, 18.775, 18.613, 18.752, 18.3]",
+      "date": "2026-11-16T03:58:26",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "Дерево решений без ограничения глубины",
+      "family": "tree",
+      "feature_set": "extended",
+      "params": "{\"max_depth\": null}",
+      "mape": 21.953,
+      "mape_std": 0.46,
+      "mae": 439.0,
+      "hit10": 32.18,
+      "train_mape": NaN,
+      "fit_time_s": 0.112,
+      "mape_folds": "[21.431, 22.415, 22.252, 22.308, 21.357]",
+      "date": "2026-11-16T03:58:27",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "Случайный лес (300 деревьев)",
+      "family": "random_forest",
+      "feature_set": "extended",
+      "params": "{\"n_estimators\": 300}",
+      "mape": 15.343,
+      "mape_std": 0.322,
+      "mae": 315.0,
+      "hit10": 43.03,
+      "train_mape": NaN,
+      "fit_time_s": 2.134,
+      "mape_folds": "[14.761, 15.326, 15.577, 15.693, 15.361]",
+      "date": "2026-11-16T03:58:38",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "CatBoost (по умолчанию)",
+      "family": "catboost",
+      "feature_set": "extended",
+      "params": "{\"iterations\": 1000, \"depth\": 6}",
+      "mape": 14.08,
+      "mape_std": 0.391,
+      "mae": 291.8,
+      "hit10": 45.5,
+      "train_mape": NaN,
+      "fit_time_s": 2.861,
+      "mape_folds": "[13.306, 14.238, 14.343, 14.331, 14.182]",
+      "date": "2026-11-16T03:58:53",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "CatBoost (после подбора)",
+      "family": "catboost",
+      "feature_set": "extended",
+      "params": "{\"depth\": 8, \"iterations\": 1000, \"l2_leaf_reg\": 1, \"learning_rate\": 0.03}",
+      "mape": 13.904,
+      "mape_std": 0.341,
+      "mae": 288.5,
+      "hit10": 46.4,
+      "train_mape": NaN,
+      "fit_time_s": 4.991,
+      "mape_folds": "[13.238, 14.106, 14.138, 14.114, 13.924]",
+      "date": "2026-11-16T04:06:26",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    },
+    {
+      "stage": "main",
+      "experiment": "Случайный лес (после подбора)",
+      "family": "random_forest",
+      "feature_set": "extended",
+      "params": "{\"max_depth\": 25, \"max_features\": 0.5, \"min_samples_leaf\": 1}",
+      "mape": 15.234,
+      "mape_std": 0.289,
+      "mae": 312.7,
+      "hit10": 42.97,
+      "train_mape": NaN,
+      "fit_time_s": 1.142,
+      "mape_folds": "[14.688, 15.226, 15.421, 15.51, 15.328]",
+      "date": "2026-11-16T04:08:12",
+      "git_commit": "44ec5b7",
+      "data_hash": "0b8d23a374ab6c29",
+      "seed": 42
+    }
+  ],
+  "selection": {
+    "rule": "минимальный средний MAPE; при отставании меньше 0,5 п. п. — более быстрая",
+    "best_mape": 13.904,
+    "close": [
+      "CatBoost (по умолчанию)",
+      "CatBoost (после подбора)"
+    ],
+    "selected": "CatBoost (по умолчанию)",
+    "selected_family": "catboost",
+    "selected_params": {
+      "iterations": 1000,
+      "depth": 6
+    }
+  }
+}

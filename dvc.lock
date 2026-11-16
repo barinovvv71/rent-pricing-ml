@@ -72,3 +72,149 @@ stages:
       md5: 580a1542d22bbe9e9b5ca4f6249d2fa3.dir
       size: 721125
       nfiles: 5
+  prepare:
+    cmd: python -m src.features.build --fit data/incoming/batch_01.csv 
+      data/incoming/batch_02.csv data/incoming/batch_03.csv 
+      data/incoming/batch_04.csv
+    deps:
+    - path: data/incoming
+      hash: md5
+      md5: e7c75c9713b937bddd0b8d1d14b5b094.dir
+      size: 45053834
+      nfiles: 4
+    - path: data/initial/initial.csv
+      hash: md5
+      md5: 193c0e559e3174e92d5a109a9024f4f8
+      size: 67383087
+    - path: data/reference/district_okrug.csv
+      hash: md5
+      md5: b850e4d5401eb32ba567c45e6cde9f52
+      size: 4757
+    - path: src/data/reference.py
+      hash: md5
+      md5: 42957f53d9392e27feaae21062fb8880
+      size: 6800
+    - path: src/data/split_batches.py
+      hash: md5
+      md5: dbdd7b0b153fcd7c9e64ef358117e4ab
+      size: 4226
+    - path: src/features/build.py
+      hash: md5
+      md5: d4913bceae01c0a71155c86a5b76fd11
+      size: 18716
+    params:
+      params.yaml:
+        features:
+          price_min: 10000
+          price_max: 3000000
+          min_area: 10
+          max_area: 300
+          max_floors: 100
+          min_build_year: 1800
+          ppm_low_q: 0.005
+          ppm_high_q: 0.995
+          min_district_size: 100
+          rare_share: 0.01
+          max_missing_share: 0.7
+        model.seed: 42
+        model.test_share: 0.2
+        split.scrape_date: '2026-06-10'
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 31a5962f9de105928e477af29fd1507a.dir
+      size: 1472346
+      nfiles: 7
+    - path: reports/prepare_summary.json
+      hash: md5
+      md5: 58b352ed0706c2226fad53990cdd66f8
+      size: 2151
+    - path: reports/quality
+      hash: md5
+      md5: 9e34e8ae7f3f5b112e40e6476e450b12.dir
+      size: 1502
+      nfiles: 5
+  experiments:
+    cmd: python -m src.models.experiments
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 31a5962f9de105928e477af29fd1507a.dir
+      size: 1472346
+      nfiles: 7
+    - path: src/features/build.py
+      hash: md5
+      md5: d4913bceae01c0a71155c86a5b76fd11
+      size: 18716
+    - path: src/models/experiments.py
+      hash: md5
+      md5: d5999aa79a6bb537da26874f499b4cf4
+      size: 25649
+    - path: src/models/pipeline.py
+      hash: md5
+      md5: c724cc30e2432a95f51e05a7b0f08e34
+      size: 9773
+    params:
+      params.yaml:
+        model:
+          test_share: 0.2
+          cv_folds: 5
+          seed: 42
+    outs:
+    - path: reports/experiments.csv
+      hash: md5
+      md5: 60bf9be70ee523d0d295309219c6cd56
+      size: 13205
+    - path: reports/experiments_summary.json
+      hash: md5
+      md5: 19caa39d3cef7eba87814f27d48e429b
+      size: 34286
+    - path: reports/figures/models
+      hash: md5
+      md5: b776b8b969d227194cb94cf8f41c86ea.dir
+      size: 473995
+      nfiles: 4
+  train:
+    cmd: python -m src.models.train
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 31a5962f9de105928e477af29fd1507a.dir
+      size: 1472346
+      nfiles: 7
+    - path: src/features/build.py
+      hash: md5
+      md5: d4913bceae01c0a71155c86a5b76fd11
+      size: 18716
+    - path: src/models/pipeline.py
+      hash: md5
+      md5: c724cc30e2432a95f51e05a7b0f08e34
+      size: 9773
+    - path: src/models/train.py
+      hash: md5
+      md5: 0c8d282d771e3d9289a46a66e4aa8dba
+      size: 5616
+    params:
+      params.yaml:
+        model:
+          test_share: 0.2
+          cv_folds: 5
+          seed: 42
+        train:
+          version: v1
+          family: catboost
+          algorithm: 'CatBoostRegressor: 1000 итераций, глубина 6, l2_leaf_reg = 3,
+            скорость обучения — автоматически'
+          hyperparams:
+            iterations: 1000
+            depth: 6
+            l2_leaf_reg: 3
+    outs:
+    - path: models/model_v1.joblib
+      hash: md5
+      md5: 61a2f1d2bd92fa7e05bd1c347a387afc
+      size: 1463461
+    - path: models/model_v1.json
+      hash: md5
+      md5: 694917982c01f51e30edd76ba1586ef9
+      size: 2319
