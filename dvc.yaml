@@ -84,6 +84,6 @@ stages:
       - train
     outs:
       - models/model_v1.joblib
-    metrics:
+      # описание модели содержит много кириллицы, DVC не принимает такой файл как metrics
       - models/model_v1.json:
           cache: false
