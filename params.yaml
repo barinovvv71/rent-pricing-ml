@@ -16,3 +16,35 @@ eda:
   ppm_low_q: 0.005
   ppm_high_q: 0.995
   min_district_size: 100
+
+features:
+  # требования к качеству данных Q-03…Q-07 (таблица 5 ПР № 2)
+  price_min: 10000
+  price_max: 3000000
+  min_area: 10
+  max_area: 300
+  max_floors: 100
+  min_build_year: 1800
+  # границы ставки оцениваются по обучающей выборке (Q-05)
+  ppm_low_q: 0.005
+  ppm_high_q: 0.995
+  # район с меньшим числом объявлений объединяется с прочими районами своего округа
+  min_district_size: 100
+  # категории реже 1 % -> «прочее»; столбцы с долей пропусков больше 70 % удаляются
+  rare_share: 0.01
+  max_missing_share: 0.7
+
+model:
+  test_share: 0.2
+  cv_folds: 5
+  seed: 42
+
+train:
+  # итоговая модель выбрана по правилу из п. 3.1 отчета (reports/experiments_summary.json -> selection)
+  version: v1
+  family: catboost
+  algorithm: "CatBoostRegressor: 1000 итераций, глубина 6, l2_leaf_reg = 3, скорость обучения — автоматически"
+  hyperparams:
+    iterations: 1000
+    depth: 6
+    l2_leaf_reg: 3
