@@ -28,3 +28,62 @@ stages:
     metrics:
       - reports/eda_summary.json:
           cache: false
+
+  prepare:
+    cmd: >-
+      python -m src.features.build --fit
+      data/incoming/batch_01.csv data/incoming/batch_02.csv
+      data/incoming/batch_03.csv data/incoming/batch_04.csv
+    deps:
+      - data/initial/initial.csv
+      - data/incoming
+      - data/reference/district_okrug.csv
+      - src/features/build.py
+      - src/data/reference.py
+      - src/data/split_batches.py
+    params:
+      - split.scrape_date
+      - features
+      - model.test_share
+      - model.seed
+    outs:
+      - data/processed
+      - reports/quality:
+          cache: false
+    metrics:
+      - reports/prepare_summary.json:
+          cache: false
+
+  experiments:
+    cmd: python -m src.models.experiments
+    deps:
+      - data/processed
+      - src/features/build.py
+      - src/models/pipeline.py
+      - src/models/experiments.py
+    params:
+      - model
+    outs:
+      - reports/experiments.csv:
+          cache: false
+      - reports/figures/models:
+          cache: false
+    metrics:
+      - reports/experiments_summary.json:
+          cache: false
+
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - data/processed
+      - src/features/build.py
+      - src/models/pipeline.py
+      - src/models/train.py
+    params:
+      - model
+      - train
+    outs:
+      - models/model_v1.joblib
+    metrics:
+      - models/model_v1.json:
+          cache: false
