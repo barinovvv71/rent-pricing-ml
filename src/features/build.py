@@ -261,6 +261,7 @@ def prepare_training() -> dict:
     train_idx, test_idx = split_train_test(df, mp["test_share"], mp["seed"])
     train, test = df.iloc[train_idx], df.iloc[test_idx]
     params = fit_params(train, fp)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(PARAMS_PATH, "w", encoding="utf-8") as f:
         json.dump(params, f, ensure_ascii=False, indent=2)
     train, log_train = apply_params(train, params)
