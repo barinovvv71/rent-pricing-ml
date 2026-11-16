@@ -54,7 +54,7 @@ SUMMARY_PATH = Path("reports/experiments_summary.json")
 SERIES, ACCENT, NEUTRAL = "#2a78d6", "#eb6834", "#9a9893"
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#d9d8d4"
 plt.rcParams.update({
-    "font.family": "Arial", "font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK,
+    "font.family": "Arial", "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
     "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
     "figure.dpi": 100, "savefig.dpi": 200, "savefig.bbox": "tight",
@@ -192,26 +192,26 @@ def label(name: str) -> str:
 
 
 def fig_regularization(path: dict) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.3))
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.8))
     r, l = pd.DataFrame(path["ridge"]), pd.DataFrame(path["lasso"])
     for ax, d, title, color in [(axes[0], r, "а) L2 (Ridge): MAPE", SERIES), (axes[1], l, "б) L1 (Lasso): MAPE", ACCENT)]:
         ax.plot(d["alpha"], d["mape"], marker="o", markersize=4, linewidth=2, color=color)
         best = d.loc[d["mape"].idxmin()]
         ax.scatter([best["alpha"]], [best["mape"]], s=60, facecolor="white", edgecolor=INK, zorder=3, linewidth=1.2)
         ax.annotate("α = " + _log_label(best["alpha"], None), (best["alpha"], best["mape"]),
-                    textcoords="offset points", xytext=(4, 9), fontsize=8.5, color=INK)
+                    textcoords="offset points", xytext=(4, 9), fontsize=8, color=INK)
         ax.set(xscale="log", xlabel="сила регуляризации α", ylabel="MAPE, %", title=title)
     axes[2].plot(l["alpha"], l["nonzero"], marker="o", markersize=4, linewidth=2, color=ACCENT, label="L1 (Lasso)")
     axes[2].axhline(r["total"].iloc[0], color=SERIES, linewidth=2, linestyle="--",
                     label=f"L2 (Ridge): все {r['total'].iloc[0]}")
     axes[2].set(xscale="log", xlabel="сила регуляризации α", ylabel="ненулевых коэффициентов",
                 title="в) число ненулевых коэффициентов")
-    axes[2].legend(frameon=False, fontsize=8.5, loc="lower left")
+    axes[2].legend(frameon=False, fontsize=8, loc="lower left")
     for ax in axes:
-        ax.title.set_fontsize(10)
+        ax.title.set_fontsize(9)
         ax.yaxis.set_major_formatter(COMMA)
         ax.xaxis.set_major_formatter(LOGFMT)
-    fig.tight_layout(w_pad=2)
+    fig.tight_layout(w_pad=1.2)
     save(fig, "01_regularization.png")
 
 
@@ -228,7 +228,7 @@ def _coef_panel(ax, rows: list[dict], title: str) -> None:
         ax.text(v + (lim * 0.02 if v > 0 else -lim * 0.02), i, f"{v:+.1f} %".replace(".", ",").replace("-", "−"),
                 va="center", ha="left" if v > 0 else "right", fontsize=8, color=INK2)
     ax.set(xlim=(-lim, lim), xlabel="изменение ставки, %", title=title)
-    ax.title.set_fontsize(10)
+    ax.title.set_fontsize(9)
     ax.axvline(0, color=INK2, linewidth=0.8)
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", labelsize=8.5)
@@ -240,7 +240,7 @@ def fig_coefficients(coefs: list[dict], n_loc: int = 5, n_flat: int = 7) -> None
     flat = [c for c in coefs if not c["feature"].startswith(LOCATION)]
     pick = lambda rows, n: [c for c in rows if c["coef"] > 0][:n] + [c for c in rows if c["coef"] < 0][:n]
     a, b = pick(loc, n_loc), pick(flat, n_flat)
-    fig, axes = plt.subplots(2, 1, figsize=(9, 0.3 * (len(a) + len(b)) + 2.2),
+    fig, axes = plt.subplots(2, 1, figsize=(7.2, 0.27 * (len(a) + len(b)) + 1.9),
                              gridspec_kw={"height_ratios": [len(a), len(b)]})
     _coef_panel(axes[0], a, "а) местоположение (относительно среднего по городу)")
     _coef_panel(axes[1], b, "б) характеристики квартиры и дома (числовые — на одно стандартное отклонение)")
@@ -251,7 +251,7 @@ def fig_coefficients(coefs: list[dict], n_loc: int = 5, n_flat: int = 7) -> None
 def fig_tree(depth_rows: list[dict]) -> None:
     d = pd.DataFrame([r for r in depth_rows if r["depth"] is not None])
     free = [r for r in depth_rows if r["depth"] is None][0]
-    fig, ax = plt.subplots(figsize=(8, 3.5))
+    fig, ax = plt.subplots(figsize=(7.2, 3.1))
     ax.plot(d["depth"], d["train_mape"], marker="o", markersize=3.5, linewidth=2, color=SERIES,
             label="обучающие блоки")
     ax.plot(d["depth"], d["mape"], marker="o", markersize=3.5, linewidth=2, color=ACCENT,
@@ -259,10 +259,10 @@ def fig_tree(depth_rows: list[dict]) -> None:
     best = d.loc[d["mape"].idxmin()]
     ax.scatter([best["depth"]], [best["mape"]], s=70, facecolor="white", edgecolor=INK, zorder=3, linewidth=1.2)
     ax.annotate(f"минимум: глубина {int(best['depth'])}, MAPE {best['mape']:.1f} %".replace(".", ","),
-                (best["depth"], best["mape"]), textcoords="offset points", xytext=(0, 10), ha="center", fontsize=8.5,
+                (best["depth"], best["mape"]), textcoords="offset points", xytext=(0, 10), ha="center", fontsize=8,
                 color=INK)
     ax.annotate(f"без ограничения глубины: {free['mape']:.1f} % на проверке, {free['train_mape']:.1f} % на обучении"
-                .replace(".", ","), xy=(0.99, 0.97), xycoords="axes fraction", ha="right", va="top", fontsize=8.5,
+                .replace(".", ","), xy=(0.99, 0.97), xycoords="axes fraction", ha="right", va="top", fontsize=8,
                 color=INK2)
     ax.set(xlabel="максимальная глубина дерева", ylabel="MAPE, %", xticks=range(1, 21, 1))
     ax.yaxis.set_major_formatter(COMMA)
@@ -272,14 +272,14 @@ def fig_tree(depth_rows: list[dict]) -> None:
 
 def fig_comparison(main: list[dict], selected: str) -> None:
     d = pd.DataFrame(main).sort_values("mape", ascending=False)
-    fig, ax = plt.subplots(figsize=(9, 0.42 * len(d) + 0.9))
+    fig, ax = plt.subplots(figsize=(7.2, 0.36 * len(d) + 0.8))
     colors = [NEUTRAL if f == "baseline" else (ACCENT if e == selected else SERIES)
               for f, e in zip(d["family"], d["experiment"])]
     names = [re.sub(r"(\d)\.(\d)", r"\1,\2", e) for e in d["experiment"]]
     ax.barh(names, d["mape"], xerr=d["mape_std"], color=colors, height=0.62,
             error_kw=dict(ecolor=INK2, elinewidth=1, capsize=3))
     for i, (v, s) in enumerate(zip(d["mape"], d["mape_std"])):
-        ax.text(v + s + 0.4, i, f"{v:.2f}".replace(".", ","), va="center", fontsize=8.5, color=INK)
+        ax.text(v + s + 0.4, i, f"{v:.2f}".replace(".", ","), va="center", fontsize=8, color=INK)
     ax.set(xlabel="MAPE по пятиблочной кросс-валидации, % (меньше — лучше)", xlim=(0, d["mape"].max() * 1.15))
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", labelsize=9)
