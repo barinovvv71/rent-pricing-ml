@@ -87,3 +87,28 @@ stages:
       # описание модели содержит много кириллицы, DVC не принимает такой файл как metrics
       - models/model_v1.json:
           cache: false
+
+  validate:
+    cmd: python -m src.validation.evaluate && python -m src.validation.figures
+    deps:
+      - data/initial/initial.csv
+      - data/incoming
+      - data/manifest.csv
+      - data/processed
+      - docs/pr4_protocol.md
+      - models/model_v1.joblib
+      - models/model_v1.json
+      - reports/experiments.csv
+      - src/features/build.py
+      - src/models/pipeline.py
+      - src/models/train.py
+      - src/validation/evaluate.py
+      - src/validation/figures.py
+      - src/validation/quality.py
+      - src/validation/indicators.py
+    params:
+      - split.scrape_date
+      - features
+    outs:
+      - reports/validation:
+          cache: false

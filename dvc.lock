@@ -218,3 +218,89 @@ stages:
       hash: md5
       md5: 694917982c01f51e30edd76ba1586ef9
       size: 2319
+  validate:
+    cmd: python -m src.validation.evaluate && python -m src.validation.figures
+    deps:
+    - path: data/incoming
+      hash: md5
+      md5: e7c75c9713b937bddd0b8d1d14b5b094.dir
+      size: 45053834
+      nfiles: 4
+    - path: data/initial/initial.csv
+      hash: md5
+      md5: 193c0e559e3174e92d5a109a9024f4f8
+      size: 67383087
+    - path: data/manifest.csv
+      hash: md5
+      md5: 7c34a8e6d416a8b175818f312160376c
+      size: 1157
+    - path: data/processed
+      hash: md5
+      md5: 31a5962f9de105928e477af29fd1507a.dir
+      size: 1472346
+      nfiles: 7
+    - path: docs/pr4_protocol.md
+      hash: md5
+      md5: 996cc065f0a93dc0086889e70bfbfffa
+      size: 4523
+    - path: models/model_v1.joblib
+      hash: md5
+      md5: 61a2f1d2bd92fa7e05bd1c347a387afc
+      size: 1463461
+    - path: models/model_v1.json
+      hash: md5
+      md5: 694917982c01f51e30edd76ba1586ef9
+      size: 2319
+    - path: reports/experiments.csv
+      hash: md5
+      md5: 60bf9be70ee523d0d295309219c6cd56
+      size: 13205
+    - path: src/features/build.py
+      hash: md5
+      md5: d4913bceae01c0a71155c86a5b76fd11
+      size: 18716
+    - path: src/models/pipeline.py
+      hash: md5
+      md5: c724cc30e2432a95f51e05a7b0f08e34
+      size: 9773
+    - path: src/models/train.py
+      hash: md5
+      md5: 0c8d282d771e3d9289a46a66e4aa8dba
+      size: 5616
+    - path: src/validation/evaluate.py
+      hash: md5
+      md5: f625b651639e868ced4adc071306a942
+      size: 14801
+    - path: src/validation/figures.py
+      hash: md5
+      md5: a1a5a377936815e69eee0cc37cedb73c
+      size: 6205
+    - path: src/validation/indicators.py
+      hash: md5
+      md5: 035c0b57745918b183da73ddcfd7b46f
+      size: 2972
+    - path: src/validation/quality.py
+      hash: md5
+      md5: e5154a7d96a87e4bda4a072fcf739af8
+      size: 4093
+    params:
+      params.yaml:
+        features:
+          price_min: 10000
+          price_max: 3000000
+          min_area: 10
+          max_area: 300
+          max_floors: 100
+          min_build_year: 1800
+          ppm_low_q: 0.005
+          ppm_high_q: 0.995
+          min_district_size: 100
+          rare_share: 0.01
+          max_missing_share: 0.7
+        split.scrape_date: '2026-06-10'
+    outs:
+    - path: reports/validation
+      hash: md5
+      md5: 6fdf1118265565e2aeec12cfe88e31ab.dir
+      size: 686131
+      nfiles: 9

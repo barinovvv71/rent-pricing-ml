@@ -14,6 +14,8 @@
 | № 2 | Данные и порции, разведочный анализ, требования, архитектура (C4, UML), пайплайн и план признаков | [PDF](docs/reports/ПР2_данные_EDA_архитектура.pdf), [DOCX](docs/reports/ПР2_данные_EDA_архитектура.docx) |
 | № 3 | Пайплайн признаков, обучение и сравнение моделей, выбор итоговой модели | [PDF](docs/reports/ПР3_обучение_и_сравнение_моделей.pdf), [DOCX](docs/reports/ПР3_обучение_и_сравнение_моделей.docx) |
 
+| № 4 | Проверка итоговой модели, интерпретация прогноза и качество новых порций | [PDF](docs/reports/ПР4_оценка_и_интерпретация_модели.pdf), [DOCX](docs/reports/ПР4_оценка_и_интерпретация_модели.docx) |
+
 Диаграммы C4 и UML построены в draw.io; исходники `.drawio` и PNG лежат в `docs/diagrams`.
 
 ## Данные
@@ -38,7 +40,7 @@ pip install -r requirements.txt
 # исходный файл (только CSV, изображения не нужны)
 kaggle datasets download beldmian/moscow-rent-cian-with-images -f moscow_rent_all.csv -p data/raw
 unzip -o data/raw/moscow_rent_all.csv.zip -d data/raw 2>/dev/null; rm -f data/raw/moscow_rent_all.csv.zip
-dvc repro         # split -> eda -> prepare -> experiments -> train
+dvc repro         # split → eda → prepare → experiments + train → validate
 python -m pytest -q
 ```
 
@@ -69,3 +71,26 @@ reports/      — графики и сводки
 docs/diagrams — диаграммы C4 и UML (draw.io)
 docs/reports  — отчеты по практическим работам (DOCX и PDF)
 ```
+
+## Проверка модели и новых порций (ПР № 4)
+
+Протокол приёмки зафиксирован в [docs/pr4_protocol.md](docs/pr4_protocol.md).
+Этап использует сохранённую модель v1, параметры очистки и разбиение из ПР № 3.
+
+```bash
+dvc repro validate
+```
+
+Если данные, модель и подготовленные таблицы уже на месте, расчёт можно запустить отдельно:
+
+```bash
+python -m src.validation.evaluate
+python -m src.validation.figures
+```
+
+- `src/validation/quality.py` — проверка схемы, строк и повторов из предыдущих выгрузок.
+- `reports/validation/summary.json` — метрики, бутстреп, срезы, интерпретация, тесты устойчивости и проверка порций.
+- `reports/validation/district_factors.csv` — пять самых весомых факторов для каждого района с 20 и более объявлениями в порции (средний модуль вклада в логарифм ставки).
+- `reports/validation/market_indicators.csv` — медианная ставка за 30 суток, её изменение к прошлому расчёту и доля предложений более чем на 10 % выше оценки по районам, округам и порциям.
+- `reports/validation/repair_premium.csv` — разница средних вкладов дизайнерского и косметического ремонта по районам с не менее чем десятью предложениями каждого вида в порции.
+- [Отчёт ПР № 4](docs/reports/ПР4_оценка_и_интерпретация_модели.docx) · тег `pr4`.
