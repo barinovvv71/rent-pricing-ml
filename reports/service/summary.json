@@ -1,0 +1,511 @@
+{
+  "init": {
+    "status": "created",
+    "initial": 14143,
+    "db": "data/service/verified/rent.sqlite"
+  },
+  "batches": [
+    {
+      "batch": "batch_01.csv",
+      "sha256": "30f9fc868c93183a5009f7aaa525c96855e878b37d816874d8cbd2a254d9c32c",
+      "report": {
+        "rows": 2405,
+        "Q-02_duplicate_offer_id": 0,
+        "Q-02_duplicate_flat": 6,
+        "Q-03_price_out_of_range": 0,
+        "Q-04_area_out_of_range": 1,
+        "Q-06_floor_invalid": 0,
+        "Q-07_build_year_invalid": 0,
+        "Q-07_kitchen_living_gt_area": 1,
+        "Q-08_district_unknown": 0,
+        "Q-05_ppm_out_of_bounds": 29,
+        "Q-02_invalid_offer_id": 0,
+        "Q-03_noninteger_price": 0,
+        "Q-02_historical": 36,
+        "status": "accepted",
+        "warnings": [],
+        "rows_out": 2335,
+        "excluded": 70,
+        "removed_duplicates_current": 6,
+        "removed_ranges": 1,
+        "removed_ppm": 27
+      },
+      "elapsed_s": 0.614304999995511,
+      "run_id": 1,
+      "version": "v1",
+      "as_of": "2026-06-09 12:00:00",
+      "median": 1756.7567567567567,
+      "median_change": 0.0,
+      "rows_in": 2405,
+      "rows_out": 2335,
+      "excluded_pct": 2.9106029106029108,
+      "over_pct": 25.13918629550321,
+      "mape": 13.615084752618413,
+      "mae": 279.6955434006013,
+      "hit10": 47.02355460385439,
+      "bias": -21.602172623940426,
+      "psi": {
+        "area_sqm": 0.005840780890610922,
+        "metro_time_min": 0.012959403007739732,
+        "okrug": 0.003978142461672183,
+        "repair_type": 0.0009552944485968721
+      },
+      "alerts": [],
+      "retrain": 0,
+      "area_median": 44.0,
+      "area_90_pct": 7.323340471092077,
+      "cao_pct": 11.39186295503212
+    },
+    {
+      "batch": "batch_02.csv",
+      "sha256": "b7872e1a4172b8c428a186caf7935358ef2560f30937e22a2e7e6ae95f5d3d05",
+      "report": {
+        "rows": 2406,
+        "Q-02_duplicate_offer_id": 0,
+        "Q-02_duplicate_flat": 6,
+        "Q-03_price_out_of_range": 1,
+        "Q-04_area_out_of_range": 3,
+        "Q-06_floor_invalid": 0,
+        "Q-07_build_year_invalid": 0,
+        "Q-07_kitchen_living_gt_area": 0,
+        "Q-08_district_unknown": 0,
+        "Q-05_ppm_out_of_bounds": 27,
+        "Q-02_invalid_offer_id": 0,
+        "Q-03_noninteger_price": 0,
+        "Q-02_historical": 43,
+        "status": "accepted",
+        "warnings": [],
+        "rows_out": 2330,
+        "excluded": 76,
+        "removed_duplicates_current": 5,
+        "removed_ranges": 4,
+        "removed_ppm": 24
+      },
+      "elapsed_s": 0.5780707920202985,
+      "run_id": 2,
+      "version": "v1",
+      "as_of": "2026-06-09 18:10:00",
+      "median": 1764.7058823529412,
+      "median_change": 0.4524886877828038,
+      "rows_in": 2406,
+      "rows_out": 2330,
+      "excluded_pct": 3.1587697423108896,
+      "over_pct": 28.11158798283262,
+      "mape": 14.619260741493376,
+      "mae": 317.307586451155,
+      "hit10": 45.27896995708154,
+      "bias": -66.13017553138337,
+      "psi": {
+        "area_sqm": 0.011109154647129908,
+        "metro_time_min": 0.007506262402363641,
+        "okrug": 0.011480645050398154,
+        "repair_type": 0.0007536426272569454
+      },
+      "alerts": [],
+      "retrain": 0,
+      "area_median": 45.0,
+      "area_90_pct": 9.141630901287554,
+      "cao_pct": 12.832618025751072
+    },
+    {
+      "batch": "batch_03.csv",
+      "sha256": "389ace5933d76c006586c97766619fd48c3186f7a508ce14b58b502cda29a8b6",
+      "report": {
+        "rows": 2406,
+        "Q-02_duplicate_offer_id": 0,
+        "Q-02_duplicate_flat": 6,
+        "Q-03_price_out_of_range": 0,
+        "Q-04_area_out_of_range": 5,
+        "Q-06_floor_invalid": 0,
+        "Q-07_build_year_invalid": 0,
+        "Q-07_kitchen_living_gt_area": 3,
+        "Q-08_district_unknown": 0,
+        "Q-05_ppm_out_of_bounds": 26,
+        "Q-02_invalid_offer_id": 0,
+        "Q-03_noninteger_price": 0,
+        "Q-02_historical": 53,
+        "status": "accepted",
+        "warnings": [],
+        "rows_out": 2319,
+        "excluded": 87,
+        "removed_duplicates_current": 4,
+        "removed_ranges": 5,
+        "removed_ppm": 25
+      },
+      "elapsed_s": 0.645161584019661,
+      "run_id": 3,
+      "version": "v1",
+      "as_of": "2026-06-10 09:38:00",
+      "median": 1764.7058823529412,
+      "median_change": 0.0,
+      "rows_in": 2406,
+      "rows_out": 2319,
+      "excluded_pct": 3.6159600997506236,
+      "over_pct": 27.29624838292367,
+      "mape": 14.616839262313317,
+      "mae": 313.9542260476474,
+      "hit10": 44.67442863303148,
+      "bias": -53.67830202465366,
+      "psi": {
+        "area_sqm": 0.01831739259129218,
+        "metro_time_min": 0.019622226641617325,
+        "okrug": 0.012066620788766304,
+        "repair_type": 0.00220419221954485
+      },
+      "alerts": [],
+      "retrain": 0,
+      "area_median": 45.0,
+      "area_90_pct": 10.608020698576972,
+      "cao_pct": 14.057783527382492
+    },
+    {
+      "batch": "batch_04.csv",
+      "sha256": "b99c8ac8291c63464fbc9c233845aa7d4359cbf60ac9b59dfc04faba4fe67be9",
+      "report": {
+        "rows": 2405,
+        "Q-02_duplicate_offer_id": 0,
+        "Q-02_duplicate_flat": 18,
+        "Q-03_price_out_of_range": 0,
+        "Q-04_area_out_of_range": 7,
+        "Q-06_floor_invalid": 0,
+        "Q-07_build_year_invalid": 0,
+        "Q-07_kitchen_living_gt_area": 1,
+        "Q-08_district_unknown": 0,
+        "Q-05_ppm_out_of_bounds": 49,
+        "Q-02_invalid_offer_id": 0,
+        "Q-03_noninteger_price": 0,
+        "Q-02_historical": 64,
+        "status": "accepted",
+        "warnings": [],
+        "rows_out": 2270,
+        "excluded": 135,
+        "removed_duplicates_current": 18,
+        "removed_ranges": 6,
+        "removed_ppm": 47
+      },
+      "elapsed_s": 0.5856756669818424,
+      "run_id": 4,
+      "version": "v1",
+      "as_of": "2026-06-10 13:26:00",
+      "median": 1794.8717948717947,
+      "median_change": 1.7094017094017033,
+      "rows_in": 2405,
+      "rows_out": 2270,
+      "excluded_pct": 5.613305613305613,
+      "over_pct": 34.40528634361233,
+      "mape": 16.713923970342524,
+      "mae": 426.3851823470863,
+      "hit10": 39.647577092511014,
+      "bias": -170.38689591752757,
+      "psi": {
+        "area_sqm": 0.2225432295605517,
+        "metro_time_min": 0.016340237927516488,
+        "okrug": 0.13054369897178578,
+        "repair_type": 0.048559091970224455
+      },
+      "alerts": [
+        "MAPE выше 16.70 %",
+        "В пределах ±10 % меньше 40 % прогнозов",
+        "PSI area_sqm ≥ 0,10: наблюдение",
+        "PSI okrug ≥ 0,10: наблюдение"
+      ],
+      "retrain": 1,
+      "area_median": 51.0,
+      "area_90_pct": 22.995594713656388,
+      "cao_pct": 24.405286343612335
+    }
+  ],
+  "rejected": {
+    "status": "rejected",
+    "run_id": 5,
+    "quality": {
+      "status": "rejected",
+      "Q-01": "В bad_batch.csv отсутствует обязательный столбец price_rub"
+    }
+  },
+  "repeat": {
+    "status": "skipped",
+    "run_id": 6,
+    "original_run": 1
+  },
+  "state": {
+    "counts": {
+      "offers": 23397,
+      "forecasts": 9254,
+      "metrics": 4,
+      "market": 690,
+      "factors": 785,
+      "repair": 15
+    },
+    "hashes": {
+      "offers": "930730e00955fea06b478cdffe12d39d53df95438c97d48daf835b5230fbca46",
+      "forecasts": "97a8ec5bbaac3aeeab46c80d641f7f86c823d4e296a1034fe09721fbe00981ac",
+      "metrics": "e3aa0bcc340d951180c2a3f7bbae30499b15830990ff04565749e4c71dc49f09"
+    }
+  },
+  "unchanged_on_retry": true,
+  "reproducible_batch_01": true,
+  "manifest_matches": true,
+  "candidate": {
+    "version": "v2",
+    "previous": "v1",
+    "replay": true,
+    "eligible": false,
+    "approved": false,
+    "test_mape": 13.61887846389637,
+    "fixed_test": {
+      "current": {
+        "mape": 13.69627886283941,
+        "mae": 282.9835404924195,
+        "hit10": 47.38330975954738,
+        "bias": -42.89851043738983
+      },
+      "candidate": {
+        "mape": 13.61887846389637,
+        "mae": 281.60980486421755,
+        "hit10": 47.38330975954738,
+        "bias": -40.97278588097159
+      }
+    },
+    "forward_check": {
+      "current": {
+        "mape": 17.698184683479173,
+        "mae": 474.79253396915846,
+        "hit10": 37.29420186113099,
+        "bias": -252.59963484297907
+      },
+      "candidate": {
+        "mape": 16.84588605965182,
+        "mae": 444.4796523980969,
+        "hit10": 38.51109520400859,
+        "bias": -222.10066038710517
+      }
+    },
+    "holdout_run": 4,
+    "signal_run": 4,
+    "rows": {
+      "original": 11315,
+      "recent": 6160,
+      "forward_check": 1397,
+      "test": 2828
+    },
+    "fit_s": 4.097,
+    "params": {
+      "iterations": 1000,
+      "depth": 6,
+      "l2_leaf_reg": 3
+    },
+    "seed": 42,
+    "preprocessing_sha256": "cf38b9d342b2de2cc1aa8092ef218518d4b71a77580d8c2822b76fae1234125a",
+    "initial_sha256": "0e23e69a4884b0acc9496609c2205caf843e27fa7d86b2ab9f1054f7c98f9b7f",
+    "train_sha256": "15ee232e379b3554e3ad4b58166f7d1f2b98b379d3ac24e0592f7512040da9f8",
+    "test_sha256": "bbcfeec9b8c6f505fa136337e60bf24bd0bf3a3f2e1b70f45d079d7425ee1d57",
+    "forward_features_hash": "6fd9f454f25e198e16f11e01aa5732f1d0f9fc02a3777c7cdcdd5c4ff764c901",
+    "batches": [
+      {
+        "id": 1,
+        "filename": "batch_01.csv",
+        "sha256": "30f9fc868c93183a5009f7aaa525c96855e878b37d816874d8cbd2a254d9c32c"
+      },
+      {
+        "id": 2,
+        "filename": "batch_02.csv",
+        "sha256": "b7872e1a4172b8c428a186caf7935358ef2560f30937e22a2e7e6ae95f5d3d05"
+      },
+      {
+        "id": 3,
+        "filename": "batch_03.csv",
+        "sha256": "389ace5933d76c006586c97766619fd48c3186f7a508ce14b58b502cda29a8b6"
+      },
+      {
+        "id": 4,
+        "filename": "batch_04.csv",
+        "sha256": "b99c8ac8291c63464fbc9c233845aa7d4359cbf60ac9b59dfc04faba4fe67be9"
+      }
+    ],
+    "artifact_sha256": "3d74baa8fb612089dc821c6b6cabc0a1f1470691fd8e3bdcf4eb84045bf80baa",
+    "git_commit": "6cd12b563a1b9968c2252c48ac5901f09bd0f084",
+    "environment": {
+      "python": "3.14.7",
+      "catboost": "1.2.10",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.0"
+    },
+    "source_model_sha256": "7249eae30dc70bb5c2f7fa9e4cb614905c28f864ceb23138b19175adb4537b2a",
+    "original_model_test_mape": 13.69627886283941,
+    "mlflow_run": "48e69ce95a9f4e2591c2ab959f9d5745"
+  },
+  "wait": {
+    "status": "awaiting_next_batch",
+    "signal_run": 4
+  },
+  "demo": {
+    "before_rollback": {
+      "health": {
+        "status": "ok",
+        "model_version": "v2"
+      },
+      "predict": {
+        "model_version": "v2",
+        "rate_rub_m2": 1827.74,
+        "rent_rub_month": 91386.88,
+        "factors": [
+          {
+            "feature": "okrug",
+            "shap_log": 0.06818
+          },
+          {
+            "feature": "in_residential_complex",
+            "shap_log": -0.05925
+          },
+          {
+            "feature": "area_sqm",
+            "shap_log": -0.05073
+          },
+          {
+            "feature": "building_era",
+            "shap_log": 0.04527
+          },
+          {
+            "feature": "has_dishwasher",
+            "shap_log": -0.02986
+          }
+        ]
+      }
+    },
+    "after_rollback": {
+      "health": {
+        "status": "ok",
+        "model_version": "v1"
+      },
+      "predict": {
+        "model_version": "v1",
+        "rate_rub_m2": 1838.98,
+        "rent_rub_month": 91948.79,
+        "factors": [
+          {
+            "feature": "okrug",
+            "shap_log": 0.07827
+          },
+          {
+            "feature": "area_sqm",
+            "shap_log": -0.05497
+          },
+          {
+            "feature": "in_residential_complex",
+            "shap_log": -0.04994
+          },
+          {
+            "feature": "building_era",
+            "shap_log": 0.04374
+          },
+          {
+            "feature": "has_dishwasher",
+            "shap_log": -0.03018
+          }
+        ]
+      }
+    },
+    "active": {
+      "status": "ok",
+      "model_version": "v1"
+    },
+    "deployments": [
+      {
+        "version": "v1",
+        "previous": null,
+        "reason": "Модель ПР № 3, проверенная в ПР № 4"
+      },
+      {
+        "version": "v2",
+        "previous": "v1",
+        "reason": "Замена после проверки"
+      },
+      {
+        "version": "v1",
+        "previous": "v2",
+        "reason": "Откат"
+      }
+    ],
+    "verified_over_http": true
+  },
+  "factors_districts": 57,
+  "repair_examples": [
+    {
+      "run_id": 1,
+      "district": "Сосенское",
+      "design_n": 17,
+      "cosmetic_n": 12,
+      "premium": 359.9694891812776
+    },
+    {
+      "run_id": 1,
+      "district": "р-н Очаково-Матвеевское",
+      "design_n": 24,
+      "cosmetic_n": 10,
+      "premium": 445.65526113576783
+    },
+    {
+      "run_id": 1,
+      "district": "р-н Пресненский",
+      "design_n": 46,
+      "cosmetic_n": 12,
+      "premium": 504.4316889762806
+    }
+  ],
+  "environment": {
+    "python": "3.14.7",
+    "sqlite": "3.53.4",
+    "mac_model": "Mac16,8",
+    "physical_cores": 12,
+    "memory_gib": 24
+  },
+  "tests": {
+    "total": 23,
+    "api": 10,
+    "passed": 23
+  },
+  "benchmark": {
+    "n": 100,
+    "median_ms": 29.761479498120025,
+    "p95_ms": 32.739499991294,
+    "max_ms": 35.43391599669121,
+    "input": {
+      "district": "Раменки",
+      "area_sqm": 50,
+      "rooms": 2,
+      "floor": 5,
+      "floors_total": 12,
+      "metro_time_min": 10,
+      "repair_type": "euro"
+    },
+    "output": {
+      "model_version": "v1",
+      "rate_rub_m2": 1838.98,
+      "rent_rub_month": 91948.79,
+      "factors": [
+        {
+          "feature": "okrug",
+          "shap_log": 0.07827
+        },
+        {
+          "feature": "area_sqm",
+          "shap_log": -0.05497
+        },
+        {
+          "feature": "in_residential_complex",
+          "shap_log": -0.04994
+        },
+        {
+          "feature": "building_era",
+          "shap_log": 0.04374
+        },
+        {
+          "feature": "has_dishwasher",
+          "shap_log": -0.03018
+        }
+      ]
+    },
+    "protocol": "HTTP loopback, sequential, one warm-up"
+  }
+}

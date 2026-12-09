@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="UML. Развёртывание">
+    <mxGraphModel page="1" pageWidth="1050" pageHeight="335" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="workstation" value="«device» Ноутбук с macOS" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f8fbfc;strokeColor=#899aa3;fontColor=#133947;fontSize=15;verticalAlign=top;spacingTop=9;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="8" y="11" width="1034" height="316" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="«executionEnvironment»&#10;Chrome · панель" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#deebef;strokeColor=#307083;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="33" y="66" width="235" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="«executionEnvironment»&#10;Python / Uvicorn · FastAPI" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6f4f3;strokeColor=#267782;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="66" width="238" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cli" value="«executionEnvironment»&#10;Терминал / Python&#10;workflow, retrain" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6f4f3;strokeColor=#267782;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="33" y="203" width="235" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="«artifact»&#10;rent.sqlite&#10;данные, показатели и версии" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eeee;strokeColor=#766b75;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="405" y="203" width="238" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="art" value="«artifact»&#10;models/*.joblib · параметры" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eeee;strokeColor=#766b75;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="774" y="66" width="242" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="mlflow" value="«artifact»&#10;experiments.sqlite&#10;локальная база MLflow" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eeee;strokeColor=#766b75;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="774" y="203" width="242" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" edge="1" parent="1" source="browser" target="api" value="HTTP :8055" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="api" target="db" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="api" target="art" value="Чтение модели" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="cli" target="db" value="Транзакции" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="cli" target="mlflow" value="Журнал обучения" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="151" y="309" />
+              <mxPoint x="893" y="309" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

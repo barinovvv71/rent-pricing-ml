@@ -43,15 +43,18 @@ function renderTable(target, heads, rows, numeric = []) {
 function cards(now, prev) {
   const a = now.local ?? now;
   const b = prev?.local ?? prev;
+  const rateChange = a.change ?? a.median_change;
+  const versusPrevious = (n, units, digits=2) =>
+    n == null ? "Первый расчёт" : "К прошлой порции " + signed(n,digits) + units;
   const values = [
-    ["Ставка, руб./м²", fmt(a.median), "К прошлой порции " + signed(a.change ?? a.median_change) + " %"],
-    ["Объявления", fmt(a.batch_n ?? now.rows_out), "К прошлой порции " + signed(delta(a.batch_n ?? now.rows_out, b?.batch_n ?? prev?.rows_out), 0)],
-    ["Исключено, %", fmt(now.excluded_pct, 2), "По порции " + signed(delta(now.excluded_pct, prev?.excluded_pct)) + " п. п."],
-    ["Выше прогноза, %", fmt(a.over_pct, 2), "К прошлой порции " + signed(delta(a.over_pct, b?.over_pct)) + " п. п."],
-    ["MAPE, %", fmt(a.mape, 2), "К прошлой порции " + signed(delta(a.mape, b?.mape)) + " п. п."],
-    ["В допуске ±10 %, %", fmt(a.hit10, 2), "К прошлой порции " + signed(delta(a.hit10, b?.hit10)) + " п. п."],
-  ];
-  find("cards").replaceChildren(...values.map(([label, value, change]) => {
+    ["Ставка, руб./м²", fmt(a.median), prev ? versusPrevious(rateChange, " %") :
+      rateChange == null ? "Первый расчёт" : "К исходной части " + signed(rateChange) + " %"],
+    ["Объявления", fmt(a.batch_n ?? now.rows_out), versusPrevious(delta(a.batch_n ?? now.rows_out, b?.batch_n ?? prev?.rows_out), "", 0)],
+    ["Исключено, %", fmt(now.excluded_pct, 2), versusPrevious(delta(now.excluded_pct, prev?.excluded_pct), " п. п.")],
+    ["Выше прогноза, %", fmt(a.over_pct, 2), versusPrevious(delta(a.over_pct, b?.over_pct), " п. п.")],
+    ["MAPE, %", fmt(a.mape, 2), versusPrevious(delta(a.mape, b?.mape), " п. п.")],
+    ["В допуске ±10 %, %", fmt(a.hit10, 2), versusPrevious(delta(a.hit10, b?.hit10), " п. п.")],
+  ];  find("cards").replaceChildren(...values.map(([label, value, change]) => {
     const card = element("article", "", "card");
     card.append(element("h2", label), element("span", value, "value"), element("small", change));
     return card;
@@ -86,7 +89,7 @@ function graph(target, rows, key, precision, limit) {
   }
   if (limit != null) {
     svg.append(svgEl("line",{x1:45,x2:515,y1:y(limit),y2:y(limit),stroke:"#a65712","stroke-dasharray":"5 4"}),
-      svgEl("text",{x:510,y:y(limit)-5,"text-anchor":"end"},"порог"));
+      svgEl("text",{x:260,y:y(limit)-7,"text-anchor":"middle"},"порог "+fmt(limit,precision)+" %"));
   }
   const points = selected.map(([, v],i) => Number.isFinite(v) ? [x(i),y(v),v] : null);
   let group = [];

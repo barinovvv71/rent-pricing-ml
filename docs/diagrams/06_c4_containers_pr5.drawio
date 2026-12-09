@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="C4. Контейнеры">
+    <mxGraphModel page="1" pageWidth="1050" pageHeight="350" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="analyst" value="Аналитик&#10;Запускает обработку" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#deebef;strokeColor=#307083;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="24" y="26" width="190" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Арендодатель / агент&#10;Смотрит оценки" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#deebef;strokeColor=#307083;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="836" y="26" width="190" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="files" value="Файлы проекта&#10;CSV, Parquet, DVC&#10;параметры, модели joblib" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eeee;strokeColor=#766b75;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="24" y="149" width="190" height="101" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" value="Пакетная обработка&#10;Python · workflow&#10;проверки, прогноз, витрина" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6f4f3;strokeColor=#267782;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="319" y="112" width="250" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="retrain" value="Переобучение&#10;Python · retrain&#10;сравнение и версии" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6f4f3;strokeColor=#267782;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="319" y="245" width="250" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="Веб-сервис&#10;FastAPI · HTML/JavaScript&#10;панель и прогноз по HTTP" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6f4f3;strokeColor=#267782;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="771" y="111" width="255" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="Рабочее хранилище&#10;SQLite · витрины и реестр" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eeee;strokeColor=#766b75;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="771" y="254" width="255" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="mlflow" value="Журнал MLflow&#10;Параметры и метрики" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eeee;strokeColor=#766b75;fontColor=#133947;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="24" y="273" width="190" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" edge="1" parent="1" source="analyst" target="batch" value="Новая порция" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="444" y="61" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="user" target="web" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="batch" target="files" value="Читает" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="batch" target="db" value="Результаты" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="654" y="151" />
+              <mxPoint x="654" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="retrain" target="mlflow" value="Эксперимент" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="retrain" target="files" value="Артефакты" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="267" y="262" />
+              <mxPoint x="267" y="224" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="retrain" target="db" value="Версии" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="web" target="db" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="web" target="files" value="Модель, параметры" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=0;labelBackgroundColor=#FFFFFF;fontSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="748" y="123" />
+              <mxPoint x="748" y="89" />
+              <mxPoint x="270" y="89" />
+              <mxPoint x="270" y="149" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
