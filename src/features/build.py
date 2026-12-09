@@ -121,7 +121,7 @@ def quality_report(df: pd.DataFrame, fp: dict, ppm_bounds: list[float] | None) -
 
 
 # ---------------------------------------------------------------- очистка без параметров
-def clean_base(df: pd.DataFrame, fp: dict, scrape: date) -> tuple[pd.DataFrame, dict]:
+def clean_base(df: pd.DataFrame, fp: dict, scrape: date, *, require_price=True) -> tuple[pd.DataFrame, dict]:
     """Шаги очистки, не требующие оценки параметров: повторы, диапазоны Q-03/Q-04/Q-06/Q-07,
     студии, пропуски категорий, нормализация написания, округ, удаление утечек и персональных данных."""
     log = {"rows_in": int(len(df))}
@@ -135,9 +135,10 @@ def clean_base(df: pd.DataFrame, fp: dict, scrape: date) -> tuple[pd.DataFrame, 
     log["removed_duplicates"] = n - len(d)
     # Q-03, Q-04, Q-06: запись исключается
     n = len(d)
-    ok = (d["price_rub"].between(fp["price_min"], fp["price_max"])
-          & d["area_sqm"].between(fp["min_area"], fp["max_area"])
+    ok = (d["area_sqm"].between(fp["min_area"], fp["max_area"])
           & (d["floor"] >= 1) & (d["floor"] <= d["floors_total"]) & (d["floors_total"] <= fp["max_floors"]))
+    if require_price:
+        ok &= d["price_rub"].between(fp["price_min"], fp["price_max"])
     d = d[ok].copy()
     log["removed_ranges"] = n - len(d)
     # Q-07: значение заменяется пропуском

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг аренды в Москве</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Мониторинг аренды в Москве</h1>
+        <p id="snapshot"></p>
+      </div>
+      <div class="filters">
+        <label>Порция <select id="batch"></select></label>
+        <label>Округ <select id="okrug"></select></label>
+        <label>Район <select id="district"></select></label>
+      </div>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <article id="dashboard" hidden>
+      <div id="alerts" aria-live="polite"></div>
+      <section id="cards" class="cards" aria-label="Текущие показатели"></section>
+      <div class="charts">
+        <section class="panel">
+          <h2>Медианная ставка за 30 дней</h2>
+          <div id="rates"></div>
+        </section>
+        <section class="panel">
+          <h2>Ошибка прогноза по порциям</h2>
+          <div id="quality"></div>
+        </section>
+      </div>
+      <div class="details">
+        <section class="panel">
+          <h2>Объявления для проверки</h2>
+          <p>Ставка в объявлении выше прогноза более чем на 10 %.</p>
+          <div id="actions"></div>
+        </section>
+        <section class="panel">
+          <h2>Качество данных по порции</h2>
+          <div id="checks"></div>
+        </section>
+      </div>
+      <section id="interpretation" class="panel" hidden>
+        <h2>Факторы ставки по району</h2>
+        <div id="factors"></div>
+        <p id="premium"></p>
+      </section>
+    </article>
+    <noscript>Для работы фильтров панели требуется JavaScript.</noscript>
+  </main>
+</body>
+</html>
